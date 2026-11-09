@@ -203,6 +203,49 @@ html:has(.flight) {
   }
 }
 
+/* --- Court ---------------------------------------------------------------- */
+
+/* The solved flight draws itself once, then the landing mark appears. The
+   ease is fitted to horizontal progress rather than arc length; close enough
+   for a line being drawn, and it keeps one curve for the whole site. */
+.flight .flight-arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1100ms var(--flight-ease, ease-out);
+}
+.flight [data-drawn="true"] .flight-arc {
+  stroke-dashoffset: 0;
+}
+.flight .flight-land {
+  opacity: 0;
+  transition: opacity 200ms ease-out 1000ms;
+}
+.flight [data-drawn="true"] .flight-land {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight .flight-arc,
+  .flight .flight-land {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* A title on the record chart: filled for gold, a ring for silver, so the
+   two read apart without colour. */
+.flight .medal {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+.flight .medal-gold {
+  background: hsl(var(--plot));
+}
+.flight .medal-silver {
+  border: 1.25px solid hsl(var(--line-dim));
+}
+
 /* --- Photo plates -------------------------------------------------------- */
 
 /* A slot waiting for a real photograph. It is drawn as a measured, labelled

@@ -22,6 +22,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/career" element={<Career />} />
             <Route path="/extras" element={<Extras />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
           {/* The redesign was reviewed under /testing; old links land on
               the same page at its real address. */}
@@ -34,8 +35,6 @@ const App = () => (
             path="/testing/extras"
             element={<Navigate to="/extras" replace />}
           />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

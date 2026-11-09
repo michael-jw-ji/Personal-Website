@@ -80,6 +80,8 @@ for (let i = 1; i < points.length; i++) {
 const total = cum[cum.length - 1];
 
 const resampled = [];
+/* The same samples in metres, y negative up, for drawing to scale on a court. */
+const resampledM = [];
 for (let s = 0; s <= SAMPLES; s++) {
   const target = (total * s) / SAMPLES;
   let i = cum.findIndex((c) => c >= target);
@@ -88,6 +90,7 @@ for (let s = 0; s <= SAMPLES; s++) {
   const f = (target - cum[i - 1]) / span;
   const x = points[i - 1][0] + (points[i][0] - points[i - 1][0]) * f;
   const y = points[i - 1][1] + (points[i][1] - points[i - 1][1]) * f;
+  resampledM.push([+x.toFixed(3), +(-y).toFixed(3)]);
   resampled.push([
     +((x / maxX) * VB_W).toFixed(2),
     +(VB_H - (y / maxY) * VB_H).toFixed(2),
@@ -187,6 +190,9 @@ console.log(
     {
       viewBox: `0 0 ${VB_W} ${VB_H}`,
       d,
+      dMeters: resampledM
+        .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`)
+        .join(" "),
       facts: {
         launchSpeedKmh: +(LAUNCH_SPEED_MS * 3.6).toFixed(0),
         launchDeg: LAUNCH_DEG,

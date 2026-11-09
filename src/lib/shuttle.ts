@@ -10,10 +10,9 @@
  * asymmetry, a long climb and a near-vertical fall, is the visual signature of
  * the sport.
  *
- * SHUTTLE_FACTS is no longer rendered anywhere: the readings blocks were
- * removed from the page on 2026-10-11. It stays as the provenance record for
- * SHUTTLE_MOTION below, which is derived from this solution, so the numbers
- * that justify the easing are not left floating in a commit message.
+ * SHUTTLE_FACTS captions the flight drawn on the Extras page, and is the
+ * provenance record for SHUTTLE_MOTION below, which is derived from the same
+ * solution.
  *
  * Regenerate rather than hand-editing.
  */
@@ -50,3 +49,12 @@ export const SHUTTLE_MOTION = {
   stagger: [0, 0.0714, 0.2731, 0.6989, 1],
   ease: "cubic-bezier(0, 0.242, 0.3, 0.883)",
 } as const;
+
+/**
+ * The same flight as an SVG path in metres (x along the court, y negative up),
+ * launched from (0, 0) and landing at SHUTTLE_FACTS.rangeM. Drawn to scale on
+ * the court in src/components/flight/Court.tsx. Copied from the `dMeters`
+ * output of scripts/shuttle-trajectory.mjs.
+ */
+export const SHUTTLE_PATH_M =
+  "M0 0 L0.157 -0.201 L0.315 -0.402 L0.473 -0.603 L0.631 -0.804 L0.789 -1.004 L0.947 -1.204 L1.106 -1.404 L1.266 -1.604 L1.425 -1.803 L1.586 -2.002 L1.746 -2.2 L1.908 -2.398 L2.07 -2.596 L2.233 -2.792 L2.396 -2.988 L2.561 -3.184 L2.727 -3.378 L2.894 -3.571 L3.063 -3.763 L3.233 -3.953 L3.405 -4.142 L3.579 -4.329 L3.756 -4.513 L3.935 -4.695 L4.118 -4.873 L4.304 -5.048 L4.495 -5.217 L4.691 -5.381 L4.893 -5.538 L5.101 -5.685 L5.318 -5.82 L5.543 -5.94 L5.778 -6.04 L6.023 -6.113 L6.275 -6.151 L6.53 -6.148 L6.78 -6.098 L7.018 -6.005 L7.237 -5.874 L7.435 -5.713 L7.614 -5.531 L7.775 -5.333 L7.92 -5.123 L8.052 -4.905 L8.172 -4.679 L8.282 -4.449 L8.383 -4.214 L8.477 -3.976 L8.563 -3.736 L8.642 -3.493 L8.717 -3.249 L8.786 -3.003 L8.85 -2.756 L8.911 -2.508 L8.967 -2.259 L9.02 -2.009 L9.07 -1.759 L9.116 -1.507 L9.16 -1.256 L9.201 -1.004 L9.24 -0.751 L9.276 -0.499 L9.311 -0.246 L9.343 0.008";

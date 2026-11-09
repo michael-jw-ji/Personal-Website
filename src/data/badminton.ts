@@ -126,3 +126,30 @@ export const HONOURS = [
     alt: "Badminton Pan America",
   },
 ] as const;
+
+export type Metal = keyof typeof MEDALS;
+export type MedalEvent = keyof typeof MEDALS.Gold;
+export const METALS = Object.keys(MEDALS) as Metal[];
+export const EVENTS = Object.keys(MEDALS.Gold) as MedalEvent[];
+
+/* Every title is written "YYYY Event name", so the year is read off the
+   string rather than stored twice. */
+const yearOf = (title: string) => Number(title.slice(0, 4));
+const ALL_TITLES = METALS.flatMap((metal) =>
+  EVENTS.flatMap((event) => MEDALS[metal][event]),
+);
+console.assert(
+  ALL_TITLES.every((title) => /^\d{4} /.test(title)),
+  "Every medal title must start with its year",
+);
+
+const FIRST_YEAR = Math.min(...ALL_TITLES.map(yearOf));
+const LAST_YEAR = Math.max(...ALL_TITLES.map(yearOf));
+/** Every year from the first title to the latest, gaps included. */
+export const RECORD_YEARS = Array.from(
+  { length: LAST_YEAR - FIRST_YEAR + 1 },
+  (_, i) => FIRST_YEAR + i,
+);
+
+export const titlesIn = (metal: Metal, event: MedalEvent, year: number) =>
+  MEDALS[metal][event].filter((title) => yearOf(title) === year).length;

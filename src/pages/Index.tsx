@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { SHUTTLE_MOTION } from "@/lib/shuttle";
 import { experiences } from "@/data/experiences";
@@ -6,6 +5,7 @@ import { PUBLICATIONS } from "@/data/publications";
 import { GOLD_COUNT } from "@/data/badminton";
 import headshot from "@/assets/headshot.jpg";
 import { useSite } from "@/components/flight/site";
+import { useDrawnOnView } from "@/hooks/use-drawn-on-view";
 
 /* The headshot is the LCP candidate, so it asks for priority explicitly.
    Spelled lowercase and spread rather than written as the `fetchPriority`
@@ -25,34 +25,6 @@ const enterAt = (i: number) =>
   ({
     "--in-delay": `${Math.round(SHUTTLE_MOTION.stagger[i] * CASCADE_MS)}ms`,
   }) as React.CSSProperties;
-
-/** Draws once, when the plot is actually on screen. */
-function useDrawnOnView<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [drawn, setDrawn] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setDrawn(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setDrawn(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, []);
-
-  return { ref, drawn };
-}
 
 /* The canonical array is chronological, so the current role is the last. */
 const current = experiences[experiences.length - 1];

@@ -1,6 +1,15 @@
 import { useState } from "react";
-import { HONOURS, MEDALS } from "@/data/badminton";
+import {
+  EVENTS,
+  HONOURS,
+  MEDALS,
+  METALS,
+  RECORD_YEARS,
+  titlesIn,
+} from "@/data/badminton";
 import { PageIntro, SectionTitle } from "@/components/flight/parts";
+import Court from "@/components/flight/Court";
+import { SHUTTLE_FACTS } from "@/lib/shuttle";
 import shuttlecock from "@/assets/shuttlecock.png";
 
 /** Canadian flag, the same height as the other marks in this list. */
@@ -19,6 +28,81 @@ const CanadaFlag = () => (
   </svg>
 );
 
+const yearColumns = {
+  gridTemplateColumns: `repeat(${RECORD_YEARS.length}, minmax(0, 1fr))`,
+};
+
+const yearTotal = (metal: (typeof METALS)[number], year: number) =>
+  EVENTS.reduce((sum, event) => sum + titlesIn(metal, event, year), 0);
+
+/** One dot per national circuit title: event by row, year by column. Read
+    straight from MEDALS, so it can never disagree with the full list. */
+const RecordChart = () => (
+  <figure className="mt-14">
+    <div className="flex flex-wrap items-baseline justify-between gap-4">
+      <p className="annot annot-strong">Titles by year</p>
+      <p className="annot flex items-center gap-4" aria-hidden>
+        <span className="flex items-center gap-1.5">
+          <span className="medal medal-gold" />
+          Gold
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="medal medal-silver" />
+          Silver
+        </span>
+      </p>
+    </div>
+    <div
+      role="img"
+      aria-label={`National circuit titles by year. ${RECORD_YEARS.map(
+        (year) =>
+          `${year}: ${yearTotal("Gold", year)} gold, ${yearTotal("Silver", year)} silver`,
+      ).join("; ")}.`}
+      className="mt-4"
+    >
+      {EVENTS.map((event) => (
+        <div
+          key={event}
+          className="grid gap-y-2 border-t border-[hsl(var(--rule))] py-3 md:grid-cols-[10rem_1fr] md:items-center"
+        >
+          <p className="text-sm text-[hsl(var(--line))]">{event}</p>
+          <div className="grid gap-1" style={yearColumns}>
+            {RECORD_YEARS.map((year) => (
+              <div
+                key={year}
+                className="flex min-h-[7px] flex-wrap content-start gap-[3px]"
+              >
+                {METALS.flatMap((metal) =>
+                  Array.from({ length: titlesIn(metal, event, year) }, (_, i) => (
+                    <span
+                      key={`${metal}-${i}`}
+                      className={`medal medal-${metal.toLowerCase()}`}
+                    />
+                  )),
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div className="grid border-t border-[hsl(var(--rule-strong))] pt-2 md:grid-cols-[10rem_1fr]">
+        <span className="hidden md:block" />
+        <div className="grid gap-1" style={yearColumns}>
+          {RECORD_YEARS.map((year) => (
+            <span
+              key={year}
+              className="num text-[0.65rem] text-[hsl(var(--line-faint))]"
+            >
+              <span className="sm:hidden">'{String(year).slice(2)}</span>
+              <span className="hidden sm:inline">{year}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </figure>
+);
+
 const Extras = () => {
   const [resultsOpen, setResultsOpen] = useState(false);
 
@@ -29,6 +113,22 @@ const Extras = () => {
         title="Outside of work"
         lede="I have competed in badminton at the national level since 2018, representing Canada on the junior national team and at world and continental championships."
       />
+
+      <div className="mx-auto max-w-[86rem] px-5 pb-16 sm:px-8">
+        <Court
+          launchAt={3.8}
+          caption={
+            <>
+              <span>Fig. 02, a 13.40 m court in side elevation</span>
+              <span>
+                Modelled high clear: {SHUTTLE_FACTS.launchSpeedKmh} km/h at{" "}
+                {SHUTTLE_FACTS.launchDeg}°, {SHUTTLE_FACTS.apexM} m apex,{" "}
+                {SHUTTLE_FACTS.hangTimeS} s in the air
+              </span>
+            </>
+          }
+        />
+      </div>
 
       {/* ── Competition record ─────────────────────────────────────────── */}
       <section className="border-t border-[hsl(var(--rule))]">
@@ -181,9 +281,11 @@ const Extras = () => {
             ))}
           </ul>
 
+          <RecordChart />
+
           {/* Photo plates. Deliberately empty and labelled rather than filled
               with stock images of other players. See docs/PHOTO-BRIEF.md. */}
-          <div className="mt-px grid gap-px bg-[hsl(var(--rule))] sm:grid-cols-2">
+          <div className="mt-14 grid gap-px bg-[hsl(var(--rule))] sm:grid-cols-2">
             {[
               ["badminton_podium.jpg", "Podium / medal"],
               ["badminton_action.jpg", "Mid-rally action"],
