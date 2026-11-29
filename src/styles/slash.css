@@ -103,6 +103,10 @@ main.flight.mono[data-theme] .portrait,
 main.flight.mono[data-theme] .shot {
   filter: saturate(0.85);
 }
+/* Match video covers in full colour, as YouTube shows them. */
+main.flight.mono[data-theme] .match-cover {
+  filter: none;
+}
 main.flight.mono[data-theme] svg.court {
   filter: none;
 }

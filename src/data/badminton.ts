@@ -153,3 +153,27 @@ export const RECORD_YEARS = Array.from(
 
 export const titlesIn = (metal: Metal, event: MedalEvent, year: number) =>
   MEDALS[metal][event].filter((title) => yearOf(title) === year).length;
+
+/** Match videos for the Badminton page, in the order shown. `youtubeId` is the part
+    after "v=" in a YouTube link (or after "youtu.be/"). */
+export type Match = {
+  title: string;
+  event?: string;
+  year?: number;
+  youtubeId: string;
+};
+export const MATCHES: Match[] = [
+  { title: "Michael vs Asher", event: "Moncton", year: 2023, youtubeId: "jNvE5WcOdLw" },
+  {
+    title: "Michael Ji vs. Timothy Lock",
+    event: "Gatineau",
+    year: 2023,
+    youtubeId: "OZj-xap1E5c",
+  },
+  {
+    title: "Michael vs Asher",
+    event: "Pan Am Championships",
+    year: 2022,
+    youtubeId: "Xl4-PqR4UQM",
+  },
+];

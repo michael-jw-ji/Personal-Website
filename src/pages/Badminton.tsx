@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   EVENTS,
   HONOURS,
+  MATCHES,
   MEDALS,
   METALS,
   RECORD_YEARS,
@@ -25,6 +26,54 @@ const CanadaFlag = () => (
     />
   </svg>
 );
+
+/** A sharp cover image until play is pressed, then the real player. YouTube's
+    own embed shows a 480x360 cover, which blurs at this size. */
+const MatchVideo = ({ id, title }: { id: string; title: string }) => {
+  const [playing, setPlaying] = useState(false);
+  if (playing)
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
+        title={title}
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowFullScreen
+        className="h-full w-full"
+      />
+    );
+  return (
+    <button
+      type="button"
+      onClick={() => setPlaying(true)}
+      aria-label={`Play ${title}`}
+      className="group relative block h-full w-full"
+    >
+      <img
+        src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width={1280}
+        height={720}
+        className="match-cover h-full w-full object-cover"
+        onLoad={(e) => {
+          // Not every video has a full-size cover: YouTube then answers with a
+          // 120px gray placeholder, so fall back to the standard cover.
+          const img = e.currentTarget;
+          if (img.naturalWidth < 200 && !img.src.includes("hqdefault"))
+            img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        }}
+      />
+      <span className="absolute inset-0 flex items-center justify-center">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/60 ring-1 ring-white/40 backdrop-blur-sm transition-colors duration-150 group-hover:bg-white group-focus-visible:bg-white">
+          <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6 fill-white transition-colors duration-150 group-hover:fill-black group-focus-visible:fill-black" aria-hidden>
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+      </span>
+    </button>
+  );
+};
 
 const yearColumns = {
   gridTemplateColumns: `repeat(${RECORD_YEARS.length}, minmax(0, 1fr))`,
@@ -286,6 +335,49 @@ const Badminton = () => {
           )}
         </div>
       </section>
+
+      {/* ── Matches ───────────────────────────────────────────────────── */}
+      {(MATCHES.length > 0 || import.meta.env.DEV) && (
+        <section className="border-t border-[hsl(var(--rule))]">
+          <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
+            <SectionTitle title="Matches" />
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {MATCHES.map((m) => (
+                <figure key={m.youtubeId}>
+                  <div className="aspect-video overflow-hidden rounded-[10px] border border-[hsl(var(--rule))] bg-[var(--card)]">
+                    <MatchVideo
+                      id={m.youtubeId}
+                      title={[m.title, m.event, m.year].filter(Boolean).join(", ")}
+                    />
+                  </div>
+                  <figcaption className="mt-3">
+                    <p className="font-medium text-[hsl(var(--line))]">
+                      {m.title}
+                    </p>
+                    {(m.event || m.year) && (
+                      <p className="mt-1 text-sm text-[hsl(var(--line-dim))]">
+                        {m.event}{" "}
+                        {m.year && <span className="slash-copper">{m.year}</span>}
+                      </p>
+                    )}
+                  </figcaption>
+                </figure>
+              ))}
+              {/* Placeholders in dev only, until MATCHES has entries. */}
+              {MATCHES.length === 0 &&
+                [1, 2].map((n) => (
+                  <div key={n} className="plate aspect-video">
+                    <div className="absolute inset-0 flex items-center justify-center p-4 text-center">
+                      <span className="annot">
+                        Match video {n}: add to MATCHES in src/data/badminton.ts
+                      </span>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 };
