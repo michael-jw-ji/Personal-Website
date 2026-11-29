@@ -48,6 +48,7 @@
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.23.12",
     "input-otp": "^1.4.2",
+    "liquid-glass-react": "^1.1.1",
     "lucide-react": "^0.462.0",
     "next-themes": "^0.3.0",
     "react": "^18.3.1",
@@ -84,5 +85,11 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",
     "vite": "^8.0.2"
+  },
+  "overrides": {
+    "liquid-glass-react": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    }
   }
 }

@@ -7,6 +7,8 @@ export default {
 		"./components/**/*.{ts,tsx}",
 		"./app/**/*.{ts,tsx}",
 		"./src/**/*.{ts,tsx}",
+		// liquid-glass-react ships Tailwind class names in its built JS.
+		"./node_modules/liquid-glass-react/dist/index.esm.js",
 	],
 	prefix: "",
 	theme: {
