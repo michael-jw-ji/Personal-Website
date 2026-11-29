@@ -8,8 +8,6 @@ import {
   titlesIn,
 } from "@/data/badminton";
 import { PageIntro, SectionTitle } from "@/components/flight/parts";
-import Court from "@/components/flight/Court";
-import { SHUTTLE_FACTS } from "@/lib/shuttle";
 import shuttlecock from "@/assets/shuttlecock.png";
 
 /** Canadian flag, the same height as the other marks in this list. */
@@ -113,22 +111,6 @@ const Extras = () => {
         title="Outside of work"
         lede="I have competed in badminton at the national level since 2018, representing Canada on the junior national team and at world and continental championships."
       />
-
-      <div className="mx-auto max-w-[76rem] px-5 pb-16 sm:px-8">
-        <Court
-          launchAt={3.8}
-          caption={
-            <>
-              <span>Fig. 02, a 13.40 m court in side elevation</span>
-              <span>
-                Modelled high clear: {SHUTTLE_FACTS.launchSpeedKmh} km/h at{" "}
-                {SHUTTLE_FACTS.launchDeg}°, {SHUTTLE_FACTS.apexM} m apex,{" "}
-                {SHUTTLE_FACTS.hangTimeS} s in the air
-              </span>
-            </>
-          }
-        />
-      </div>
 
       {/* ── Competition record ─────────────────────────────────────────── */}
       <section className="border-t border-[hsl(var(--rule))]">
