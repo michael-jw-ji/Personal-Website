@@ -26,10 +26,10 @@ const Glass = ({
       <LiquidGlass
         cornerRadius={999}
         padding={padding}
-        displacementScale={48}
-        blurAmount={0.08}
-        saturation={120}
-        aberrationIntensity={1}
+        displacementScale={64}
+        blurAmount={0.3}
+        saturation={160}
+        aberrationIntensity={2}
         elasticity={still ? 0 : 0.12}
         style={{
           position: "absolute",

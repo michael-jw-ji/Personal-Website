@@ -37,15 +37,15 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
           className="absolute inset-0 bg-[#08080a]/40 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
         />
         <Glass className="h-16 sm:h-20">
-        <div className="site-nav flex items-center gap-4 whitespace-nowrap px-5 py-3 sm:gap-8 sm:px-10 sm:py-4">
+        <div className="site-nav flex items-center gap-4 whitespace-nowrap rounded-full px-5 py-3 sm:gap-7 sm:px-8 sm:py-3.5">
           <Link
             to={to("")}
             className="annot annot-strong transition-colors hover:text-[hsl(var(--plot))]"
           >
             Michael Ji
           </Link>
-          <span className="hidden h-3 w-px bg-[hsl(var(--rule-strong))] sm:block" />
-          <nav aria-label="Pages" className="flex items-center gap-4 sm:gap-8">
+          <span className="hidden h-4 w-px bg-white/25 sm:block" aria-hidden />
+          <nav aria-label="Pages" className="flex items-center gap-4 sm:gap-7">
             {NAV.map(({ to: path, label }) => (
               <NavLink
                 key={path}
