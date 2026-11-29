@@ -107,6 +107,13 @@ const Career = () => {
                     <p className="num mt-1 text-xs text-[hsl(var(--line-faint))]">
                       {exp.periodShort}
                     </p>
+                    <img
+                      src={exp.logo}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="full-colour mt-5 h-auto max-h-40 w-full max-w-[12rem] object-contain object-left"
+                    />
                   </div>
                 </div>
 

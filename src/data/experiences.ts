@@ -1,8 +1,8 @@
-import communitechLogo from "@/assets/communitech_logo.png";
-import ennsLogo from "@/assets/brad_enns_logo.png";
-import rogersLogo from "@/assets/rogers_logo.png";
-import algoverseLogo from "@/assets/algoverse_logo.jpeg";
-import mackenzieHealthLogo from "@/assets/mackenzie_health_logo.jpg";
+import communitechLogo from "@/assets/communitech_logo_cutout.png";
+import ennsLogo from "@/assets/brad_enns_logo_cutout.png";
+import rogersLogo from "@/assets/rogers_logo_cutout.png";
+import algoverseLogo from "@/assets/algoverse_logo_cutout.png";
+import mackenzieHealthLogo from "@/assets/mackenzie_health_logo_cutout.png";
 
 
 export type Experience = {

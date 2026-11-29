@@ -103,7 +103,8 @@ main.flight.mono[data-theme] .portrait,
 main.flight.mono[data-theme] .shot {
   filter: saturate(0.85);
 }
-/* Badminton photos, match video covers and certification logos in full colour. */
+/* Badminton photos, match video covers, and internship and certification
+   logos in full colour. */
 main.flight.mono[data-theme] .full-colour {
   filter: none;
 }
