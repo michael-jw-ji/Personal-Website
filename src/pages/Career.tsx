@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { experiences } from "@/data/experiences";
 import { featuredProjects, moreProjects } from "@/data/projects";
 import { PUBLICATIONS, SELF } from "@/data/publications";
@@ -38,18 +37,6 @@ const spell = (n: number, capital = false) => {
 const timeline = [...experiences].reverse();
 
 const Career = () => {
-  const [preview, setPreview] = useState<{ src: string; title: string } | null>(
-    null,
-  );
-  useEffect(() => {
-    if (!preview) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPreview(null);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [preview]);
-
   return (
     <>
       <PageIntro
@@ -175,24 +162,6 @@ const Career = () => {
                 key={p.id}
                 className="border-t border-[hsl(var(--rule))] py-6"
               >
-                {p.image && (
-                  <button
-                    type="button"
-                    className="mb-3 block w-full max-w-[16rem] cursor-zoom-in overflow-hidden rounded-[10px] border border-[hsl(var(--rule-strong))]"
-                    aria-label={`View a larger image of ${p.title}`}
-                    onClick={() =>
-                      setPreview({ src: p.image, title: p.title })
-                    }
-                  >
-                    <img
-                      src={p.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="shot h-auto max-h-36 w-full object-contain"
-                    />
-                  </button>
-                )}
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="font-medium text-[hsl(var(--line))]">
                     {p.title}
@@ -202,9 +171,12 @@ const Career = () => {
                       href={p.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="annot shrink-0 transition-colors hover:text-[hsl(var(--plot))]"
+                      className="annot inline-flex shrink-0 items-center gap-1.5 transition-colors hover:text-[hsl(var(--plot))]"
                     >
-                      Code ↗
+                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-current" aria-hidden>
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                      </svg>
+                      GitHub
                     </a>
                   ) : (
                     <span className="annot shrink-0">Private</span>
@@ -217,19 +189,9 @@ const Career = () => {
                     </span>
                   ))}
                 </div>
-                {p.features.length > 0 && (
-                  <ul className="mt-3 max-w-[68ch] space-y-2">
-                    {p.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[hsl(var(--line-dim))]"
-                      >
-                        <span className="datum mt-1.5 shrink-0" aria-hidden />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[hsl(var(--line-dim))]">
+                  {p.description}
+                </p>
               </li>
             ))}
           </ul>
@@ -360,29 +322,6 @@ const Career = () => {
         </div>
       </section>
 
-      {preview && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 sm:p-10"
-          role="dialog"
-          aria-modal="true"
-          aria-label={preview.title}
-          onClick={() => setPreview(null)}
-        >
-          <button
-            type="button"
-            className="annot absolute right-5 top-5 text-[hsl(40_12%_94%)]"
-            onClick={() => setPreview(null)}
-          >
-            Close
-          </button>
-          <img
-            src={preview.src}
-            alt={preview.title}
-            className="max-h-[85vh] max-w-full object-contain"
-            onClick={(event) => event.stopPropagation()}
-          />
-        </div>
-      )}
     </>
   );
 };
