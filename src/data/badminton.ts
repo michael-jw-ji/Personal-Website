@@ -96,14 +96,14 @@ export const GOLD_COUNT = Object.values(MEDALS.Gold).reduce(
 
 export const HONOURS = [
   {
-    year: "2023/2024",
+    year: "2023-2024",
     label: "BWF World Junior Championships",
     detail: "Representative",
     logo: bwfLogo,
     alt: "Badminton World Federation",
   },
   {
-    year: "2018-2024",
+    year: "2018-2026",
     label: `${GOLD_COUNT}x National Circuit Champion`,
     detail: "Singles · Doubles · Mixed",
     logo: badmintonCanadaLogo,
