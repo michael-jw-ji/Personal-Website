@@ -8,6 +8,7 @@ import Glass from "./Glass";
 const NAV = [
   { to: "/career", label: "Career" },
   { to: "/badminton", label: "Badminton" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 /* The frame every route shares: the nav pill and the close. The site is
@@ -53,20 +54,6 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
               </NavLink>
             ))}
           </nav>
-          <a
-            className="annot hidden transition-colors hover:text-[hsl(var(--plot))] sm:inline"
-            href="mailto:michael.jw.ji@gmail.com"
-          >
-            Email
-          </a>
-          <a
-            className="annot transition-colors hover:text-[hsl(var(--plot))]"
-            href="/Resume%20-%20Michael%20Ji.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Resume
-          </a>
         </div>
         </Glass>
       </div>
@@ -74,6 +61,8 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
       <Outlet />
 
       {/* ── Close ──────────────────────────────────────────────────────── */}
+      {/* The contact page is already this footer, in full. */}
+      {pathname !== to("/contact") && (
       <footer className="border-t border-[hsl(var(--rule))]">
         <div className="mx-auto max-w-[76rem] px-5 py-14 sm:px-8">
           <p className="max-w-[48ch] text-2xl leading-[1.3] text-[hsl(var(--line))]">
@@ -97,6 +86,7 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
           </div>
         </div>
       </footer>
+      )}
     </main>
     </SiteContext.Provider>
   );
