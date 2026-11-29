@@ -25,6 +25,13 @@ const allProjects = PROJECT_ORDER.map(
   (title) => projectsByTitle.get(title)!,
 );
 
+/* Counts in prose read as words; falls back to digits past ten. */
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const spell = (n: number, capital = false) => {
+  const word = WORDS[n] ?? String(n);
+  return capital ? word[0].toUpperCase() + word.slice(1) : word;
+};
+
 /* Most recent first. The canonical array is chronological so ranks and
    ordering stay stable for the other theme; this surface reverses it,
    because the role a recruiter weighs most is the current one. */
@@ -48,7 +55,7 @@ const Career = () => {
       <PageIntro
         eyebrow="Career"
         title="Engineering, projects and research"
-        lede="Five internships across AI, data and infrastructure, the projects I build on my own time, and two NeurIPS 2026 workshop papers."
+        lede={`${spell(experiences.length, true)} internships across AI, data and infrastructure, the projects I build on my own time, and ${spell(PUBLICATIONS.length)} NeurIPS 2026 workshop papers.`}
       />
 
       {/* ── Education ──────────────────────────────────────────────────── */}
