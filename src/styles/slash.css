@@ -103,8 +103,8 @@ main.flight.mono[data-theme] .portrait,
 main.flight.mono[data-theme] .shot {
   filter: saturate(0.85);
 }
-/* Match video covers in full colour, as YouTube shows them. */
-main.flight.mono[data-theme] .match-cover {
+/* Badminton photos and match video covers in full colour. */
+main.flight.mono[data-theme] .full-colour {
   filter: none;
 }
 main.flight.mono[data-theme] svg.court {

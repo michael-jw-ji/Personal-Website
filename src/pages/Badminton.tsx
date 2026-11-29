@@ -55,7 +55,7 @@ const MatchVideo = ({ id, title }: { id: string; title: string }) => {
         decoding="async"
         width={1280}
         height={720}
-        className="match-cover h-full w-full object-cover"
+        className="full-colour h-full w-full object-cover"
         onLoad={(e) => {
           // Not every video has a full-size cover: YouTube then answers with a
           // 120px gray placeholder, so fall back to the standard cover.
@@ -74,6 +74,17 @@ const MatchVideo = ({ id, title }: { id: string; title: string }) => {
     </button>
   );
 };
+
+/** Every src/assets/badminton_photo_N.jpg, in number order. Drop in a new
+    file to add a photo. */
+const PHOTOS = Object.entries(
+  import.meta.glob<string>("@/assets/badminton_photo_*.jpg", {
+    eager: true,
+    import: "default",
+  }),
+)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([, src]) => src);
 
 const yearColumns = {
   gridTemplateColumns: `repeat(${RECORD_YEARS.length}, minmax(0, 1fr))`,
@@ -314,25 +325,20 @@ const Badminton = () => {
 
           <RecordChart />
 
-          {/* Photo plates, shown in dev only until the real photos land.
-              See docs/PHOTO-BRIEF.md. */}
-          {import.meta.env.DEV && (
-          <div className="mt-14 grid gap-px bg-[hsl(var(--rule))] sm:grid-cols-2">
-            {[
-              ["badminton_podium.jpg", "Podium / medal"],
-              ["badminton_action.jpg", "Mid-rally action"],
-            ].map(([file, label]) => (
-              <div key={file} className="plate aspect-[3/2]">
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-4 text-center">
-                  <span className="annot">{label}</span>
-                  <span className="num text-[0.65rem] text-[hsl(var(--line-faint))]">
-                    {file}
-                  </span>
-                </div>
-              </div>
+          <div className="mt-14 grid gap-6 sm:grid-cols-2">
+            {PHOTOS.map((src) => (
+              <img
+                key={src}
+                src={src}
+                alt="Michael Ji jumping for an overhead shot in a badminton match"
+                loading="lazy"
+                decoding="async"
+                width={1920}
+                height={1280}
+                className="full-colour aspect-[3/2] w-full rounded-[10px] border border-[hsl(var(--rule))] object-cover"
+              />
             ))}
           </div>
-          )}
         </div>
       </section>
 
