@@ -109,6 +109,11 @@ main.flight.mono[data-theme] svg.court {
 main.flight.mono[data-theme] .medal-gold {
   background: var(--gilded);
 }
+/* Silver as a filled medal too, in the same sheen as the gold. */
+main.flight.mono[data-theme] .medal-silver {
+  border: 0;
+  background: linear-gradient(103deg, #8e9099, #eceef2 40%, #8e9099 70%);
+}
 
 /* --- Surfaces and controls --------------------------------------------------- */
 
