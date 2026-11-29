@@ -262,9 +262,22 @@ const Badminton = () => {
                       </button>
                     )}
                   </div>
-                  {h.detail && (
+                  {(h.detail || "profile" in h) && (
                     <p className="mt-1 text-sm text-[hsl(var(--line-dim))]">
                       {h.detail}
+                      {"profile" in h && (
+                        <>
+                          {h.detail && " · "}
+                          <a
+                            href={h.profile}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-[hsl(var(--rule-strong))] underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white"
+                          >
+                            Profile ↗
+                          </a>
+                        </>
+                      )}
                     </p>
                   )}
                   {"results" in h && resultsOpen && (

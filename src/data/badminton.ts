@@ -99,6 +99,7 @@ export const HONOURS = [
     year: "2023-2024",
     label: "BWF World Junior Championships",
     detail: "Representative",
+    profile: "https://bwfbadminton.com/player/85930/michael-ji",
     logo: bwfLogo,
     alt: "Badminton World Federation",
   },
@@ -106,6 +107,8 @@ export const HONOURS = [
     year: "2018-2026",
     label: `${GOLD_COUNT}x National Circuit Champion`,
     detail: "Singles · Doubles · Mixed",
+    profile:
+      "https://badmintoncanada.tournamentsoftware.com/player-profile/d8a15eb7-78bf-4665-970a-5a3a24855db7",
     logo: badmintonCanadaLogo,
     logoOnDark: badmintonCanadaOnDark,
     alt: "Badminton Canada",
