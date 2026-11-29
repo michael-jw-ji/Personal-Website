@@ -30,6 +30,12 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
     >
       {/* A glass pill that floats over the page as it scrolls. */}
       <div className="pointer-events-none sticky top-0 z-30">
+        {/* Page text blurs and dims as it scrolls under the nav, fading out
+            at the strip's lower edge so there is no hard line. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[#08080a]/40 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+        />
         <Glass className="h-16 sm:h-20">
         <div className="site-nav flex items-center gap-4 whitespace-nowrap px-5 py-3 sm:gap-8 sm:px-10 sm:py-4">
           <Link
