@@ -85,12 +85,6 @@ html:has(.flight.mono[data-theme="dark"]) body {
   font-style: italic;
 }
 
-/* The accent tick was a colour device. In black it reads as a bullet, so it
-   goes, and the section number takes over its job of marking the start. */
-.flight.mono .tick::before {
-  display: none;
-}
-
 .flight.mono {
   counter-reset: section;
 }
@@ -159,26 +153,4 @@ html:has(.flight.mono[data-theme="dark"]) body {
 .flight.mono nav a:hover,
 .flight.mono nav a[aria-current="page"] {
   text-decoration-color: currentColor;
-}
-
-/* Gentle reveal as each section scrolls in. Scroll-driven, so it costs no
-   script, and skipped entirely where unsupported or motion is reduced. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    @keyframes mono-rise {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-    .flight.mono section.border-t {
-      animation: mono-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-  }
 }

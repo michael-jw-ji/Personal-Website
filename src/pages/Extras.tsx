@@ -114,7 +114,7 @@ const Extras = () => {
         lede="I have competed in badminton at the national level since 2018, representing Canada on the junior national team and at world and continental championships."
       />
 
-      <div className="mx-auto max-w-[86rem] px-5 pb-16 sm:px-8">
+      <div className="mx-auto max-w-[76rem] px-5 pb-16 sm:px-8">
         <Court
           launchAt={3.8}
           caption={
@@ -132,7 +132,7 @@ const Extras = () => {
 
       {/* ── Competition record ─────────────────────────────────────────── */}
       <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[86rem] px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
           <SectionTitle
             title="Competition Record"
             aside={
@@ -188,7 +188,7 @@ const Extras = () => {
                       <CanadaFlag />
                     )}
                   </span>
-                  <span className="num text-xs leading-none text-[hsl(var(--plot))]">
+                  <span className="num text-xs leading-none slash-copper">
                     {h.year}
                   </span>
                 </div>

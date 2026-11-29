@@ -1,0 +1,171 @@
+/* ---------------------------------------------------------------------------
+   The site skin, after the Slash style on Refero. Loaded after mono.css and
+   overriding it: a near-black canvas, a didone serif for anything 28px and up
+   (Bodoni Moda standing in for Ivy Presto), Inter for everything else,
+   hairline borders instead of shadows, pill buttons, one copper accent kept
+   to category labels, and the gilded gradient only on data lines.
+
+   Dark only; Layout fixes data-theme="dark". Selectors lead with
+   `main.flight.mono[data-theme]` so they outrank the mono theme rules no
+   matter how the stylesheets are ordered in the bundle.
+   --------------------------------------------------------------------------- */
+
+main.flight.mono[data-theme] {
+  --ink: 240 11% 3.5%; /* #08080a obsidian */
+  --ink-raised: 228 12% 8%; /* #121317 carbon */
+  --rule: 230 10% 12.2%; /* #1c1d22 graphite */
+  --rule-strong: 228 10% 20%; /* #2e3038 slate */
+  --line: 231 14% 90%; /* #e2e3e9 bone */
+  --line-dim: 229 8% 60%; /* #9194a1 fog */
+  --line-faint: 229 7% 50%; /* #777a88 steel */
+  --plot: 0 0% 100%;
+  --plot-soft: 231 14% 90%;
+  --copper: #cc9166;
+  --card: #040406;
+  --gilded: linear-gradient(103deg, #ae9357, #fff0cc 40%, #ae9357 70%);
+  background-image: none;
+  color-scheme: dark;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+html:has(main.flight.mono[data-theme]) body {
+  background: #08080a;
+}
+
+/* --- Type ------------------------------------------------------------------ */
+
+main.flight.mono[data-theme] h1,
+main.flight.mono[data-theme] h2 {
+  font-family: "Bodoni Moda", "Didot", serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+main.flight.mono[data-theme] h1 {
+  font-size: clamp(2.75rem, 6vw, 4rem); /* 64px */
+  line-height: 1.05;
+}
+main.flight.mono[data-theme] h1.slash-display {
+  font-size: clamp(3.5rem, 8vw, 5.5rem); /* 88px, the home hero only */
+  line-height: 1;
+}
+main.flight.mono[data-theme] h2 {
+  font-size: clamp(2.25rem, 4vw, 2.75rem); /* 44px */
+  line-height: 1.13;
+}
+/* Under 28px the serif gives way to the sans. */
+main.flight.mono[data-theme] h3 {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.013em;
+  color: #fff;
+}
+
+/* Labels: 13px Inter in sentence case, in place of the uppercase mono. */
+main.flight.mono[data-theme] .annot {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.007em;
+  text-transform: none;
+  color: hsl(var(--line-dim));
+}
+main.flight.mono[data-theme] .annot-strong {
+  color: #fff;
+}
+/* The nav reads a step larger, as Slash sets it. Hover and the current page
+   turn white; no underline. */
+main.flight.mono[data-theme] .site-nav .annot {
+  font-size: 0.875rem;
+  text-decoration-line: none;
+}
+main.flight.mono[data-theme] .site-nav a:hover,
+main.flight.mono[data-theme] .site-nav a[aria-current="page"] {
+  color: #fff;
+}
+
+/* Figures keep tabular digits, set in Inter rather than the mono. */
+main.flight.mono[data-theme] .num {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+main.flight.mono[data-theme] .slash-copper {
+  color: var(--copper);
+}
+
+/* --- Images ------------------------------------------------------------------ */
+
+/* Photographs and product shots in colour, a touch desaturated. Logos stay
+   monochrome from mono.css. The court keeps its gilded line. */
+main.flight.mono[data-theme] .portrait,
+main.flight.mono[data-theme] .shot {
+  filter: saturate(0.85);
+}
+main.flight.mono[data-theme] svg.court {
+  filter: none;
+}
+main.flight.mono[data-theme] .medal-gold {
+  background: var(--gilded);
+}
+
+/* --- Surfaces and controls --------------------------------------------------- */
+
+.flight .slash-eyebrow {
+  font-size: 0.8125rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: hsl(var(--line-dim));
+}
+.flight .slash-eyebrow.slash-copper {
+  color: var(--copper);
+}
+
+.flight .slash-card {
+  background: var(--card);
+  border: 1px solid hsl(var(--rule));
+  border-radius: 10px;
+  transition: border-color 160ms ease-out;
+}
+.flight a.slash-card:hover {
+  border-color: hsl(var(--rule-strong));
+}
+
+.flight .slash-btn {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #fff;
+  border-radius: 9999px;
+  padding: 10px 20px;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+.flight .slash-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+/* The one filled white pill on a screen. */
+.flight .slash-btn-primary {
+  background: #fff;
+  color: #000;
+}
+.flight .slash-btn-primary:hover {
+  background: hsl(var(--line));
+}
+
+.flight .slash-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--line-dim));
+  transition: color 160ms ease-out;
+}
+.flight .slash-link:hover {
+  color: #fff;
+}

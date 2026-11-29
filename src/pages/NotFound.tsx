@@ -17,7 +17,7 @@ const NotFound = () => {
         title="Out."
         lede={`Nothing lives at ${pathname}. That one landed past the baseline.`}
       />
-      <div className="mx-auto max-w-[86rem] px-5 pb-20 sm:px-8">
+      <div className="mx-auto max-w-[76rem] px-5 pb-20 sm:px-8">
         <Court
           launchAt={LAUNCH_AT_M}
           caption={
@@ -32,13 +32,13 @@ const NotFound = () => {
         <div className="mt-10 flex flex-wrap gap-x-3 gap-y-3">
           <Link
             to="/"
-            className="num border border-[hsl(var(--plot))] bg-[hsl(var(--plot))] px-5 py-2.5 text-sm font-medium text-[hsl(var(--ink))] transition-colors hover:bg-[hsl(var(--plot-soft))]"
+            className="slash-btn slash-btn-primary"
           >
             Back to home
           </Link>
           <Link
             to="/career"
-            className="num border border-[hsl(var(--rule-strong))] px-5 py-2.5 text-sm transition-colors hover:border-[hsl(var(--line))]"
+            className="slash-btn"
           >
             Career
           </Link>

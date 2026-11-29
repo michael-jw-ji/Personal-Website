@@ -1,30 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import "@/styles/flight.css";
 import { SHUTTLE_MOTION } from "@/lib/shuttle";
 import { SiteContext, type Site } from "./site";
-
-const THEME_KEY = "flight-theme";
+import Glass from "./Glass";
 
 const NAV = [
   { to: "/career", label: "Career" },
   { to: "/extras", label: "Extras" },
 ] as const;
 
-/* The frame every route shares: the readout, the theme and the close. Theme
-   lives here rather than on a page so switching routes never flashes it. */
+/* The frame every route shares: the nav pill and the close. The site is
+   dark only, after the Slash style, so the theme is fixed here. */
 const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
   const { pathname } = useLocation();
   const to = (path: string) => `${base}${path}` || "/";
-  const [theme, setTheme] = useState<"light" | "dark">(() =>
-    localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light",
-  );
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    localStorage.setItem(THEME_KEY, next);
-  };
-
   /* A new route starts at its top, the way a new page would. */
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -34,13 +24,13 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
     <SiteContext.Provider value={{ base, variant }}>
     <main
       className={`flight group/flight min-h-screen ${variant === "mono" ? "mono" : ""}`}
-      data-theme={theme}
+      data-theme="dark"
       style={{ "--flight-ease": SHUTTLE_MOTION.ease } as React.CSSProperties}
     >
-      {/* A readout that never leaves the frame. Borrowed discipline: a
-          broadcast timecode holds its corner no matter what is on air. */}
-      <div className="sticky top-0 z-30 border-b border-[hsl(var(--rule))] bg-[hsl(var(--ink))]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[86rem] items-center gap-4 px-5 py-2.5 sm:px-8">
+      {/* A glass pill that floats over the page as it scrolls. */}
+      <div className="pointer-events-none sticky top-0 z-30">
+        <Glass className="h-16 sm:h-20">
+        <div className="site-nav flex items-center gap-4 whitespace-nowrap px-5 py-3 sm:gap-8 sm:px-10 sm:py-4">
           <Link
             to={to("")}
             className="annot annot-strong transition-colors hover:text-[hsl(var(--plot))]"
@@ -48,7 +38,7 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
             Michael Ji
           </Link>
           <span className="hidden h-3 w-px bg-[hsl(var(--rule-strong))] sm:block" />
-          <nav aria-label="Pages" className="flex items-center gap-4">
+          <nav aria-label="Pages" className="flex items-center gap-4 sm:gap-8">
             {NAV.map(({ to: path, label }) => (
               <NavLink
                 key={path}
@@ -63,18 +53,6 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
               </NavLink>
             ))}
           </nav>
-          <span className="flex-1" />
-          <button
-            type="button"
-            className="annot transition-colors hover:text-[hsl(var(--plot))]"
-            onClick={toggleTheme}
-            aria-pressed={theme === "dark"}
-            aria-label={
-              theme === "light" ? "Switch to dark mode" : "Switch to light mode"
-            }
-          >
-            {theme === "light" ? "Dark" : "Light"}
-          </button>
           <a
             className="annot hidden transition-colors hover:text-[hsl(var(--plot))] sm:inline"
             href="mailto:michael.jw.ji@gmail.com"
@@ -90,20 +68,21 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
             Resume
           </a>
         </div>
+        </Glass>
       </div>
 
       <Outlet />
 
       {/* ── Close ──────────────────────────────────────────────────────── */}
       <footer className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[86rem] px-5 py-14 sm:px-8">
-          <p className="max-w-[48ch] text-2xl leading-[1.3] tracking-[-0.022em] text-[hsl(var(--line))]">
+        <div className="mx-auto max-w-[76rem] px-5 py-14 sm:px-8">
+          <p className="max-w-[48ch] text-2xl leading-[1.3] text-[hsl(var(--line))]">
             Looking for software engineering work at startups and in fintech.
           </p>
           <div className="mt-6 flex flex-wrap gap-x-3 gap-y-3">
             <a
               href="mailto:michael.jw.ji@gmail.com"
-              className="num border border-[hsl(var(--plot))] bg-[hsl(var(--plot))] px-5 py-2.5 text-sm font-medium text-[hsl(var(--ink))] transition-colors hover:bg-[hsl(var(--plot-soft))]"
+              className="slash-btn slash-btn-primary"
             >
               Get in touch
             </a>
@@ -111,7 +90,7 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
               href="https://linkedin.com/in/michael-jw-ji"
               target="_blank"
               rel="noopener noreferrer"
-              className="num border border-[hsl(var(--rule-strong))] px-5 py-2.5 text-sm transition-colors hover:border-[hsl(var(--line))]"
+              className="slash-btn"
             >
               LinkedIn
             </a>

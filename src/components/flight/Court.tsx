@@ -10,6 +10,7 @@ const NET_M = 6.7;
 const POST_HEIGHT_M = 1.55;
 /* Where the solved path ends, measured from its own launch point. */
 const RANGE_M = SHUTTLE_FACTS.rangeM;
+const GILDED_ID = "court-gilded";
 
 /**
  * A badminton court in side elevation, drawn to scale in metres, with the
@@ -32,9 +33,18 @@ const Court = ({
     <figure ref={ref} data-drawn={drawn} className="min-w-0">
       <svg
         viewBox="-0.4 -6.6 14.4 7.1"
-        className="h-auto w-full text-[hsl(var(--line))]"
+        className="court h-auto w-full text-[hsl(var(--line))]"
         aria-hidden="true"
       >
+        {/* The gilded gradient, kept to the one data line on the page. */}
+        <defs>
+          <linearGradient id={GILDED_ID} x1="0" x2="1" y1="0" y2="0.25">
+            <stop offset="0" stopColor="#ae9357" />
+            <stop offset="0.4" stopColor="#fff0cc" />
+            <stop offset="0.7" stopColor="#ae9357" />
+            <stop offset="1" stopColor="#bd9d4f" />
+          </linearGradient>
+        </defs>
         {/* Floor, then a tick at every court line, 40 mm wide like the
             real ones. */}
         <line
@@ -70,7 +80,7 @@ const Court = ({
           transform={`translate(${launchAt} 0)`}
           pathLength={1}
           fill="none"
-          stroke="currentColor"
+          stroke={`url(#${GILDED_ID})`}
           strokeWidth={0.035}
           strokeLinecap="round"
         />
@@ -80,7 +90,7 @@ const Court = ({
           cx={landAt}
           cy={0}
           r={0.1}
-          fill="currentColor"
+          fill="#ae9357"
         />
       </svg>
       <figcaption className="annot mt-4 flex flex-wrap justify-between gap-x-6 gap-y-1">

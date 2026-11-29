@@ -53,7 +53,7 @@ const Career = () => {
 
       {/* ── Education ──────────────────────────────────────────────────── */}
       <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[86rem] px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
           <SectionTitle title="Education" />
 
           <div className="grid gap-x-8 gap-y-3 border-t border-[hsl(var(--rule))] py-7 md:grid-cols-[13rem_1fr]">
@@ -78,7 +78,7 @@ const Career = () => {
                 {EDUCATION.activities.map((activity) => (
                   <li
                     key={activity}
-                    className="flex items-start gap-2.5 text-[0.94rem] leading-relaxed text-[hsl(var(--line-dim))]"
+                    className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-[hsl(var(--line-dim))]"
                   >
                     <ShuttleBullet />
                     <span>{activity}</span>
@@ -92,7 +92,7 @@ const Career = () => {
 
       {/* ── Experience ─────────────────────────────────────────────────── */}
       <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[86rem] px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
           <SectionTitle
             title="Experience"
             aside={<span className="annot">{timeline.length} roles</span>}
@@ -124,7 +124,7 @@ const Career = () => {
                     {exp.achievements.map((a) => (
                       <li
                         key={a}
-                        className="flex max-w-[74ch] items-start gap-2.5 text-[0.94rem] leading-relaxed text-[hsl(var(--line-dim))]"
+                        className="flex max-w-[74ch] items-start gap-2.5 text-[0.9375rem] leading-relaxed text-[hsl(var(--line-dim))]"
                       >
                         <ShuttleBullet />
                         <span>{a}</span>
@@ -147,7 +147,7 @@ const Career = () => {
 
       {/* ── Projects ───────────────────────────────────────────────────── */}
       <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[86rem] px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
           <SectionTitle
             title="Projects"
             aside={
@@ -168,10 +168,10 @@ const Career = () => {
                 key={p.id}
                 className="border-t border-[hsl(var(--rule))] py-6"
               >
-                {p.image ? (
+                {p.image && (
                   <button
                     type="button"
-                    className="mb-3 block w-full max-w-[16rem] cursor-zoom-in border border-[hsl(var(--rule-strong))]"
+                    className="mb-3 block w-full max-w-[16rem] cursor-zoom-in overflow-hidden rounded-[10px] border border-[hsl(var(--rule-strong))]"
                     aria-label={`View a larger image of ${p.title}`}
                     onClick={() =>
                       setPreview({ src: p.image, title: p.title })
@@ -182,11 +182,9 @@ const Career = () => {
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="h-auto max-h-36 w-full object-contain"
+                      className="shot h-auto max-h-36 w-full object-contain"
                     />
                   </button>
-                ) : (
-                  <div className="mb-3 h-20 w-36 border border-[hsl(var(--rule-strong))]" />
                 )}
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="font-medium text-[hsl(var(--line))]">
@@ -233,7 +231,7 @@ const Career = () => {
 
       {/* ── Publications ───────────────────────────────────────────────── */}
       <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[86rem] px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
           <SectionTitle
             title="Publications"
             aside={
@@ -253,7 +251,7 @@ const Career = () => {
                     <p className="num text-xs text-[hsl(var(--line-faint))]">
                       {pub.year}
                     </p>
-                    <p className="mt-1 text-sm leading-snug text-[hsl(var(--plot))]">
+                    <p className="mt-1 text-sm leading-snug slash-copper">
                       {pub.venueShort}
                     </p>
                   </div>
@@ -270,7 +268,7 @@ const Career = () => {
                       Commas are rendered between names rather than joined
                       into one string, so the emphasis can sit on the name
                       alone. */}
-                  <p className="mt-2 max-w-[72ch] text-[0.9rem] leading-relaxed text-[hsl(var(--line-faint))]">
+                  <p className="mt-2 max-w-[72ch] text-sm leading-relaxed text-[hsl(var(--line-faint))]">
                     {pub.authors.map((name, n) => (
                       <span key={name}>
                         {n > 0 && ", "}
@@ -287,7 +285,7 @@ const Career = () => {
                     ))}
                   </p>
 
-                  <p className="mt-1.5 max-w-[72ch] text-[0.9rem] leading-relaxed text-[hsl(var(--line-dim))]">
+                  <p className="mt-1.5 max-w-[72ch] text-sm leading-relaxed text-[hsl(var(--line-dim))]">
                     {pub.venue}, NeurIPS {pub.year}
                   </p>
 
@@ -315,7 +313,7 @@ const Career = () => {
 
       {/* ── Certifications ─────────────────────────────────────────────── */}
       <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[86rem] px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
           <SectionTitle title="Certifications" />
 
           <ul className="space-y-px">
@@ -342,7 +340,7 @@ const Career = () => {
                   {cert.courses.map((course) => (
                     <li
                       key={course}
-                      className="flex items-start gap-2.5 text-[0.94rem] leading-relaxed text-[hsl(var(--line-dim))]"
+                      className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-[hsl(var(--line-dim))]"
                     >
                       <span className="datum mt-1.5 shrink-0" aria-hidden />
                       <span>{course}</span>

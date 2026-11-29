@@ -36,6 +36,7 @@ const DOORS = [
   {
     to: "/career",
     title: "Career",
+    category: "Engineering",
     blurb: "Internships, projects and published research.",
     facts: [
       ["Now", `${current.role}, ${current.company}`],
@@ -46,6 +47,7 @@ const DOORS = [
   {
     to: "/extras",
     title: "Extras",
+    category: "Badminton",
     blurb: "National-level badminton, and what I do outside of work.",
     facts: [
       ["Team", "Junior National Team, Canada"],
@@ -57,17 +59,63 @@ const DOORS = [
 
 const Index = () => {
   const { ref, drawn } = useDrawnOnView<HTMLDivElement>();
-  const { to, variant } = useSite();
+  const { to } = useSite();
 
   return (
     <div data-drawn={drawn}>
-      {/* ── First viewport ─────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-[86rem] px-5 pb-20 pt-12 sm:px-8 sm:pt-16">
+      {/* ── First viewport: text left, the picture right ─────────────── */}
+      <section className="mx-auto max-w-[76rem] px-5 pb-24 pt-14 sm:px-8 sm:pt-24 lg:pb-40">
         <div
           ref={ref}
-          className="grid items-end gap-x-12 gap-y-9 md:grid-cols-[minmax(0,19rem)_1fr] lg:grid-cols-[minmax(0,22rem)_1fr]"
+          className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_minmax(0,26rem)]"
         >
-          <figure className="annot-in min-w-0" style={enterAt(0)}>
+          <div className="min-w-0">
+            <p className="slash-eyebrow annot-in" style={enterAt(0)}>
+              Waterloo, Ontario
+            </p>
+            <h1 className="slash-display annot-in mt-5" style={enterAt(1)}>
+              Michael&nbsp;Ji
+            </h1>
+            <p
+              className="annot-in mt-6 max-w-[34ch] text-lg leading-[1.38] tracking-[-0.02em] text-[hsl(var(--line-dim))] sm:text-xl"
+              style={enterAt(2)}
+            >
+              Software engineer and national-level badminton player
+            </p>
+
+            <div
+              className="annot-in mt-9 flex flex-wrap items-center gap-3"
+              style={enterAt(3)}
+            >
+              <a
+                href="/Resume%20-%20Michael%20Ji.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="slash-btn slash-btn-primary"
+              >
+                Resume ↗
+              </a>
+              <a href="mailto:michael.jw.ji@gmail.com" className="slash-btn">
+                Email
+              </a>
+              <a
+                href="https://github.com/michael-jw-ji"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="slash-link ml-3"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          {/* The picture card: photo edge to edge, then the facts as a
+              hairline table, the way Slash sets its data rows. Where he is,
+              what he studies, and the sport third. */}
+          <figure
+            className="slash-card annot-in min-w-0 overflow-hidden"
+            style={enterAt(4)}
+          >
             <img
               src={headshot}
               alt="Michael Ji"
@@ -75,38 +123,9 @@ const Index = () => {
               height={880}
               {...FETCH_PRIORITY_HIGH}
               decoding="sync"
-              className="portrait w-44 max-w-full border border-[hsl(var(--rule-strong))] object-cover sm:w-56 md:w-full"
+              className="portrait aspect-[5/4] w-full object-cover object-[50%_30%]"
             />
-            {variant === "mono" && (
-              <figcaption className="annot mt-3 flex justify-between gap-4">
-                <span>Fig. 01</span>
-                <span>Michael Ji, Waterloo ON</span>
-              </figcaption>
-            )}
-          </figure>
-
-          <div className="min-w-0">
-            <h1
-              className="annot-in text-[clamp(2.6rem,7.5vw,5.25rem)] font-semibold leading-[0.9] tracking-[-0.025em] sm:tracking-[-0.035em] lg:tracking-[-0.045em]"
-              style={enterAt(1)}
-            >
-              Michael&nbsp;Ji
-            </h1>
-
-            <p
-              className="annot-in mt-5 max-w-[58ch] text-lg leading-[1.5] text-[hsl(var(--line-dim))] sm:text-xl sm:leading-[1.45] sm:tracking-[-0.011em]"
-              style={enterAt(2)}
-            >
-              Software Engineer/Badminton Player
-            </p>
-
-            {/* Label, value, source. Three columns because that is what an
-                annotated reading is: the axis names it, the value states it,
-                and the source says who measured it. It answers where he is,
-                what he is studying and what else he does before a visitor has
-                scrolled or clicked anything, and puts the sport third. */}
-            <dl className="annot-in mt-9 max-w-[56ch]" style={enterAt(3)}>
-              <div className="rule-h" />
+            <dl className="px-6 pb-3 pt-2">
               {[
                 ["Now", "Software Engineer Intern", "Communitech"],
                 ["Studying", "Computing and Financial Management", "University of Waterloo"],
@@ -114,89 +133,52 @@ const Index = () => {
               ].map(([k, v, src]) => (
                 <div
                   key={k}
-                  className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-[hsl(var(--rule))] py-3"
+                  className="grid grid-cols-[5.5rem_1fr] gap-x-4 border-b border-[hsl(var(--rule))] py-3 text-sm last:border-b-0"
                 >
-                  <dt className="annot flex w-24 shrink-0 items-baseline gap-2">
-                    <span
-                      className="datum shrink-0 translate-y-[1px]"
-                      aria-hidden
-                    />
-                    {k}
-                  </dt>
-                  <dd className="min-w-0 flex-1 text-[0.97rem] text-[hsl(var(--line))]">
-                    {v}
-                  </dd>
-                  <dd className="num shrink-0 text-xs text-[hsl(var(--line-faint))]">
-                    {src}
+                  <dt className="text-[hsl(var(--line-dim))]">{k}</dt>
+                  <dd className="min-w-0">
+                    <span className="text-[hsl(var(--line))]">{v}</span>
+                    <span className="mt-0.5 block text-[0.8125rem] text-[hsl(var(--line-faint))]">
+                      {src}
+                    </span>
                   </dd>
                 </div>
               ))}
             </dl>
-
-            <div
-              className="annot-in mt-8 flex flex-wrap items-center gap-x-3 gap-y-3"
-              style={enterAt(4)}
-            >
-              <a
-                href="/Resume%20-%20Michael%20Ji.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="num border border-[hsl(var(--plot))] bg-[hsl(var(--plot))] px-5 py-2.5 text-sm font-medium text-[hsl(var(--ink))] transition-colors hover:bg-[hsl(var(--plot-soft))]"
-              >
-                Resume ↗
-              </a>
-              <a
-                href="mailto:michael.jw.ji@gmail.com"
-                className="num border border-[hsl(var(--rule-strong))] px-5 py-2.5 text-sm transition-colors hover:border-[hsl(var(--line))]"
-              >
-                Email
-              </a>
-              <a
-                href="https://github.com/michael-jw-ji"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="num border border-[hsl(var(--rule-strong))] px-5 py-2.5 text-sm transition-colors hover:border-[hsl(var(--line))]"
-              >
-                GitHub
-              </a>
-            </div>
-          </div>
+          </figure>
         </div>
       </section>
 
       {/* ── The two doors ──────────────────────────────────────────────── */}
-      <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto grid max-w-[86rem] gap-px bg-[hsl(var(--rule))] md:grid-cols-2">
+      <section className="mx-auto max-w-[76rem] px-5 pb-24 sm:px-8 lg:pb-40">
+        <div className="grid gap-4 md:grid-cols-2">
           {DOORS.map((door) => (
             <Link
               key={door.to}
               to={to(door.to)}
-              className="group block bg-[hsl(var(--ink))] px-5 py-12 transition-colors hover:bg-[hsl(var(--ink-raised))] sm:px-8 sm:py-14"
+              className="slash-card group block p-6 sm:p-8"
             >
-              <div className="flex items-baseline justify-between gap-6">
-                <h2 className="tick text-[clamp(2rem,4vw,2.75rem)] font-semibold leading-none tracking-[-0.035em] text-[hsl(var(--line))] before:mr-3 before:inline-block before:h-[1cap] before:w-[3px] before:bg-[hsl(var(--plot))] before:align-baseline before:content-['']">
-                  {door.title}
-                </h2>
+              <p className="slash-eyebrow slash-copper">{door.category}</p>
+              <div className="mt-4 flex items-baseline justify-between gap-6">
+                <h2>{door.title}</h2>
                 <span
-                  className="num text-lg text-[hsl(var(--line-faint))] transition-[color,transform] duration-200 ease-out group-hover:translate-x-1 group-hover:text-[hsl(var(--plot))] motion-reduce:transition-none"
+                  className="text-lg text-[hsl(var(--line-faint))] transition-[color,transform] duration-200 ease-out group-hover:translate-x-1 group-hover:text-white motion-reduce:transition-none"
                   aria-hidden
                 >
                   →
                 </span>
               </div>
-              <p className="mt-4 max-w-[46ch] text-[0.97rem] leading-relaxed text-[hsl(var(--line-dim))]">
+              <p className="mt-3 max-w-[46ch] text-base leading-[1.5] text-[hsl(var(--line-dim))]">
                 {door.blurb}
               </p>
-              <dl className="mt-8">
+              <dl className="mt-6">
                 {door.facts.map(([k, v]) => (
                   <div
                     key={k}
-                    className="flex items-baseline gap-4 border-t border-[hsl(var(--rule))] py-3"
+                    className="grid grid-cols-[5.5rem_1fr] gap-x-4 border-t border-[hsl(var(--rule))] py-3 text-sm"
                   >
-                    <dt className="annot w-20 shrink-0">{k}</dt>
-                    <dd className="min-w-0 text-sm text-[hsl(var(--line))]">
-                      {v}
-                    </dd>
+                    <dt className="text-[hsl(var(--line-dim))]">{k}</dt>
+                    <dd className="min-w-0 text-[hsl(var(--line))]">{v}</dd>
                   </div>
                 ))}
               </dl>
