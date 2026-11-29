@@ -337,7 +337,7 @@ const Career = () => {
                     height={40}
                     loading="lazy"
                     decoding="async"
-                    className="h-10 w-10 shrink-0 border border-[hsl(var(--rule))] object-cover"
+                    className="full-colour h-10 w-10 shrink-0 border border-[hsl(var(--rule))] object-cover"
                   />
                   <p className="font-medium leading-snug text-[hsl(var(--line))]">
                     {cert.issuer}
