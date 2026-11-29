@@ -1,6 +1,6 @@
 import { PageIntro } from "@/components/flight/parts";
 
-const EMAIL = "michael.jw.ji@gmail.com";
+const EMAIL = "m2ji@uwaterloo.ca";
 
 /** Every way to reach me, one row each. Only real, public addresses. */
 const CHANNELS = [

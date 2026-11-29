@@ -95,7 +95,7 @@ const Index = () => {
               >
                 Resume ↗
               </a>
-              <a href="mailto:michael.jw.ji@gmail.com" className="slash-btn">
+              <a href="mailto:m2ji@uwaterloo.ca" className="slash-btn">
                 Email
               </a>
               <a

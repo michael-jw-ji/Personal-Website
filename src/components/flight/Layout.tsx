@@ -70,7 +70,7 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
           </p>
           <div className="mt-6 flex flex-wrap gap-x-3 gap-y-3">
             <a
-              href="mailto:michael.jw.ji@gmail.com"
+              href="mailto:m2ji@uwaterloo.ca"
               className="slash-btn slash-btn-primary"
             >
               Get in touch
