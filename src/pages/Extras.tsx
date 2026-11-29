@@ -283,8 +283,9 @@ const Extras = () => {
 
           <RecordChart />
 
-          {/* Photo plates. Deliberately empty and labelled rather than filled
-              with stock images of other players. See docs/PHOTO-BRIEF.md. */}
+          {/* Photo plates, shown in dev only until the real photos land.
+              See docs/PHOTO-BRIEF.md. */}
+          {import.meta.env.DEV && (
           <div className="mt-14 grid gap-px bg-[hsl(var(--rule))] sm:grid-cols-2">
             {[
               ["badminton_podium.jpg", "Podium / medal"],
@@ -293,15 +294,14 @@ const Extras = () => {
               <div key={file} className="plate aspect-[3/2]">
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-4 text-center">
                   <span className="annot">{label}</span>
-                  {import.meta.env.DEV && (
-                    <span className="num text-[0.65rem] text-[hsl(var(--line-faint))]">
-                      {file}
-                    </span>
-                  )}
+                  <span className="num text-[0.65rem] text-[hsl(var(--line-faint))]">
+                    {file}
+                  </span>
                 </div>
               </div>
             ))}
           </div>
+          )}
         </div>
       </section>
     </>
