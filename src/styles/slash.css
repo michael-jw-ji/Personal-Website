@@ -169,3 +169,9 @@ main.flight.mono[data-theme] .medal-gold {
 .flight .slash-link:hover {
   color: #fff;
 }
+
+/* The competition record keeps its organisations' own colours. */
+main.flight.mono[data-theme] .honours img,
+main.flight.mono[data-theme] .honours svg {
+  filter: none;
+}

@@ -141,7 +141,7 @@ const Extras = () => {
               </span>
             }
           />
-          <ul className="space-y-px">
+          <ul className="honours space-y-px">
             {HONOURS.map((h) => (
               <li
                 key={h.label}
