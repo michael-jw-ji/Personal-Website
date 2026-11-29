@@ -5,7 +5,7 @@ import { SHUTTLE_FACTS } from "@/lib/shuttle";
 
 const LAUNCH_AT_M = 4.6;
 
-/* The same solved flight as on Extras, hit from further up the court, so
+/* The same solved flight as on Badminton, hit from further up the court, so
    the physics carries it past the baseline. */
 const NotFound = () => {
   const { pathname } = useLocation();

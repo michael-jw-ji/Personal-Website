@@ -10,7 +10,7 @@
  * asymmetry, a long climb and a near-vertical fall, is the visual signature of
  * the sport.
  *
- * SHUTTLE_FACTS captions the flight drawn on the Extras page, and is the
+ * SHUTTLE_FACTS captions the flight drawn on the Badminton page, and is the
  * provenance record for SHUTTLE_MOTION below, which is derived from the same
  * solution.
  *

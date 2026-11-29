@@ -45,10 +45,10 @@ const DOORS = [
     ],
   },
   {
-    to: "/extras",
-    title: "Extras",
-    category: "Badminton",
-    blurb: "National-level badminton, and what I do outside of work.",
+    to: "/badminton",
+    title: "Badminton",
+    category: "Sport",
+    blurb: "National-level badminton since 2018.",
     facts: [
       ["Team", "Junior National Team, Canada"],
       ["World", "BWF World Junior Championships"],

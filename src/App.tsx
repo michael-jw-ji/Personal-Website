@@ -6,7 +6,7 @@ import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import MonoSite from "./components/flight/MonoSite";
 import Index from "./pages/Index";
 import Career from "./pages/Career";
-import Extras from "./pages/Extras";
+import Badminton from "./pages/Badminton";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -21,7 +21,8 @@ const App = () => (
           <Route element={<MonoSite />}>
             <Route path="/" element={<Index />} />
             <Route path="/career" element={<Career />} />
-            <Route path="/extras" element={<Extras />} />
+            <Route path="/badminton" element={<Badminton />} />
+            <Route path="/extras" element={<Navigate to="/badminton" replace />} />
             <Route path="*" element={<NotFound />} />
           </Route>
           {/* The redesign was reviewed under /testing; old links land on
@@ -33,7 +34,7 @@ const App = () => (
           />
           <Route
             path="/testing/extras"
-            element={<Navigate to="/extras" replace />}
+            element={<Navigate to="/badminton" replace />}
           />
         </Routes>
       </BrowserRouter>

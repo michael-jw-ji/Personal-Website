@@ -7,7 +7,7 @@ import Glass from "./Glass";
 
 const NAV = [
   { to: "/career", label: "Career" },
-  { to: "/extras", label: "Extras" },
+  { to: "/badminton", label: "Badminton" },
 ] as const;
 
 /* The frame every route shares: the nav pill and the close. The site is

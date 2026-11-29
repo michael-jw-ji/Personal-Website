@@ -101,14 +101,14 @@ const RecordChart = () => (
   </figure>
 );
 
-const Extras = () => {
+const Badminton = () => {
   const [resultsOpen, setResultsOpen] = useState(false);
 
   return (
     <>
       <PageIntro
-        eyebrow="Extras"
-        title="Outside of work"
+        eyebrow="Badminton"
+        title="On the court"
         lede="I have competed in badminton at the national level since 2018, representing Canada on the junior national team and at world and continental championships."
       />
 
@@ -290,4 +290,4 @@ const Extras = () => {
   );
 };
 
-export default Extras;
+export default Badminton;
