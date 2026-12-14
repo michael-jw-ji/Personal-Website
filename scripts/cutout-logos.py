@@ -35,8 +35,10 @@ LOGOS = {
     "communitech_logo.png": None,
     "rogers_logo.png": None,
     "mackenzie_health_logo.jpg": None,
-    "algoverse_logo.jpeg": "dark-to-light",
-    "brad_enns_logo.png": "swap",
+    # The site is light now, so every mark keeps its own colours. Set
+    # "dark-to-light" / "swap" back on these two for a dark page.
+    "algoverse_logo.jpeg": None,
+    "brad_enns_logo.png": None,
 }
 
 
