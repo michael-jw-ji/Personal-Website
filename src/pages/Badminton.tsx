@@ -1,14 +1,7 @@
 import { useState } from "react";
-import {
-  EVENTS,
-  HONOURS,
-  MATCHES,
-  MEDALS,
-  METALS,
-  RECORD_YEARS,
-  titlesIn,
-} from "@/data/badminton";
-import { PageIntro, SectionTitle } from "@/components/flight/parts";
+import { HONOURS, MEDALS, PHOTOS } from "@/data/badminton";
+import { SectionHead, SectionTitle } from "@/components/flight/parts";
+import RecordFrame from "@/components/flight/RecordFrame";
 import shuttlecock from "@/assets/shuttlecock.png";
 
 /** Canadian flag, the same height as the other marks in this list. */
@@ -27,167 +20,29 @@ const CanadaFlag = () => (
   </svg>
 );
 
-/** A sharp cover image until play is pressed, then the real player. YouTube's
-    own embed shows a 480x360 cover, which blurs at this size. */
-const MatchVideo = ({ id, title }: { id: string; title: string }) => {
-  const [playing, setPlaying] = useState(false);
-  if (playing)
-    return (
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
-        title={title}
-        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-        allowFullScreen
-        className="h-full w-full"
-      />
-    );
-  return (
-    <button
-      type="button"
-      onClick={() => setPlaying(true)}
-      aria-label={`Play ${title}`}
-      className="group relative block h-full w-full"
-    >
-      <img
-        src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        width={1280}
-        height={720}
-        className="full-colour h-full w-full object-cover"
-        onLoad={(e) => {
-          // Not every video has a full-size cover: YouTube then answers with a
-          // 120px gray placeholder, so fall back to the standard cover.
-          const img = e.currentTarget;
-          if (img.naturalWidth < 200 && !img.src.includes("hqdefault"))
-            img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-        }}
-      />
-      <span className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/60 ring-1 ring-white/40 backdrop-blur-sm transition-colors duration-150 group-hover:bg-white group-focus-visible:bg-white">
-          <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6 fill-white transition-colors duration-150 group-hover:fill-black group-focus-visible:fill-black" aria-hidden>
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </span>
-      </span>
-    </button>
-  );
-};
-
-/** Every src/assets/badminton_photo_N.jpg, in number order. Drop in a new
-    file to add a photo. */
-const PHOTOS = Object.entries(
-  import.meta.glob<string>("@/assets/badminton_photo_*.jpg", {
-    eager: true,
-    import: "default",
-  }),
-)
-  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
-  .map(([, src]) => src);
-
-const yearColumns = {
-  gridTemplateColumns: `repeat(${RECORD_YEARS.length}, minmax(0, 1fr))`,
-};
-
-const yearTotal = (metal: (typeof METALS)[number], year: number) =>
-  EVENTS.reduce((sum, event) => sum + titlesIn(metal, event, year), 0);
-
-/** One dot per national circuit title: event by row, year by column. Read
-    straight from MEDALS, so it can never disagree with the full list. */
-const RecordChart = () => (
-  <figure className="mt-14">
-    <div className="flex flex-wrap items-baseline justify-between gap-4">
-      <p className="annot annot-strong">Titles by year</p>
-      <p className="annot flex items-center gap-4" aria-hidden>
-        <span className="flex items-center gap-1.5">
-          <span className="medal medal-gold" />
-          Gold
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="medal medal-silver" />
-          Silver
-        </span>
-      </p>
-    </div>
-    <div
-      role="img"
-      aria-label={`National circuit titles by year. ${RECORD_YEARS.map(
-        (year) =>
-          `${year}: ${yearTotal("Gold", year)} gold, ${yearTotal("Silver", year)} silver`,
-      ).join("; ")}.`}
-      className="mt-4"
-    >
-      {EVENTS.map((event) => (
-        <div
-          key={event}
-          className="grid gap-y-2 border-t border-[hsl(var(--rule))] py-3 md:grid-cols-[10rem_1fr] md:items-center"
-        >
-          <p className="text-sm text-[hsl(var(--line))]">{event}</p>
-          <div className="grid gap-1" style={yearColumns}>
-            {RECORD_YEARS.map((year) => (
-              <div
-                key={year}
-                className="flex min-h-[7px] flex-wrap content-start gap-[3px]"
-              >
-                {METALS.flatMap((metal) =>
-                  Array.from({ length: titlesIn(metal, event, year) }, (_, i) => (
-                    <span
-                      key={`${metal}-${i}`}
-                      className={`medal medal-${metal.toLowerCase()}`}
-                    />
-                  )),
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-      <div className="grid border-t border-[hsl(var(--rule-strong))] pt-2 md:grid-cols-[10rem_1fr]">
-        <span className="hidden md:block" />
-        <div className="grid gap-1" style={yearColumns}>
-          {RECORD_YEARS.map((year) => (
-            <span
-              key={year}
-              className="num text-[0.65rem] text-[hsl(var(--line-faint))]"
-            >
-              <span className="sm:hidden">'{String(year).slice(2)}</span>
-              <span className="hidden sm:inline">{year}</span>
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  </figure>
-);
+const LOOSE_PHOTOS = PHOTOS.filter((p) => !p.season);
 
 const Badminton = () => {
   const [resultsOpen, setResultsOpen] = useState(false);
 
   return (
     <>
-      <PageIntro
-        eyebrow="Badminton"
-        title="On the court"
-        lede="I have competed in badminton at the national level since 2018, representing Canada on the junior national team and at world and continental championships."
-      />
-
-      {/* ── Competition record ─────────────────────────────────────────── */}
-      <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
-          <SectionTitle
-            title="Competition Record"
-            aside={
-              <span className="annot hidden sm:inline">
-                Badminton Canada · BWF · Pan Am
-              </span>
-            }
-          />
-          <ul className="honours space-y-px">
+      <section id="badminton" className="page-section">
+        <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
+          <div className="reveal">
+            <SectionHead
+              title="Badminton"
+              lede="I have competed at the national level since 2018, representing Canada on the junior national team and at world and continental championships."
+            />
+          </div>
+          <div className="reveal">
+          <SectionTitle title="Competition record" />
+          <div className="frame px-5 py-2 sm:px-8">
+          <ul className="honours">
             {HONOURS.map((h) => (
               <li
                 key={h.label}
-                className={`grid gap-x-8 gap-y-2 border-t border-[hsl(var(--rule))] py-6 md:grid-cols-[18rem_1fr] ${
+                className={`grid gap-x-8 gap-y-2 border-t border-[hsl(var(--rule))] py-6 first:border-t-0 md:grid-cols-[18rem_1fr] ${
                   "results" in h ? "items-start" : "items-center"
                 }`}
               >
@@ -262,23 +117,20 @@ const Badminton = () => {
                       </button>
                     )}
                   </div>
-                  {(h.detail || "profile" in h) && (
+                  {h.detail && (
                     <p className="mt-1 text-sm text-[hsl(var(--line-dim))]">
                       {h.detail}
-                      {"profile" in h && (
-                        <>
-                          {h.detail && " · "}
-                          <a
-                            href={h.profile}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline decoration-[hsl(var(--rule-strong))] underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white"
-                          >
-                            Profile ↗
-                          </a>
-                        </>
-                      )}
                     </p>
+                  )}
+                  {"profile" in h && (
+                    <a
+                      href={h.profile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="chip mt-3 transition-colors hover:bg-[var(--strong)] hover:text-[var(--on-strong)]"
+                    >
+                      Profile
+                    </a>
                   )}
                   {"results" in h && resultsOpen && (
                     <div id="champion-results" className="mt-5 space-y-8">
@@ -336,67 +188,32 @@ const Badminton = () => {
             ))}
           </ul>
 
-          <RecordChart />
-
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
-            {PHOTOS.map((src) => (
-              <img
-                key={src}
-                src={src}
-                alt="Michael Ji jumping for an overhead shot in a badminton match"
-                loading="lazy"
-                decoding="async"
-                width={1920}
-                height={1280}
-                className="full-colour aspect-[3/2] w-full rounded-[10px] border border-[hsl(var(--rule))] object-cover"
-              />
-            ))}
           </div>
+          </div>
+
+          <div className="mt-6">
+            <RecordFrame />
+          </div>
+
+          {LOOSE_PHOTOS.length > 0 && (
+            <div className="reveal mt-6 grid gap-4 sm:grid-cols-2">
+              {LOOSE_PHOTOS.map((p) => (
+                <img
+                  key={p.src}
+                  src={p.src}
+                  alt={p.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width={1920}
+                  height={1280}
+                  className="full-colour aspect-[3/2] w-full rounded-[20px] object-cover"
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* ── Matches ───────────────────────────────────────────────────── */}
-      {(MATCHES.length > 0 || import.meta.env.DEV) && (
-        <section className="border-t border-[hsl(var(--rule))]">
-          <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
-            <SectionTitle title="Matches" />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {MATCHES.map((m) => (
-                <figure key={m.youtubeId}>
-                  <div className="aspect-video overflow-hidden rounded-[10px] border border-[hsl(var(--rule))] bg-[var(--card)]">
-                    <MatchVideo
-                      id={m.youtubeId}
-                      title={[m.title, m.event, m.year].filter(Boolean).join(", ")}
-                    />
-                  </div>
-                  <figcaption className="mt-3">
-                    <p className="font-medium text-[hsl(var(--line))]">
-                      {m.title}
-                    </p>
-                    {(m.event || m.year) && (
-                      <p className="mt-1 text-sm text-[hsl(var(--line-dim))]">
-                        {m.event}{" "}
-                        {m.year && <span className="slash-copper">{m.year}</span>}
-                      </p>
-                    )}
-                  </figcaption>
-                </figure>
-              ))}
-              {/* Placeholders in dev only, until MATCHES has entries. */}
-              {MATCHES.length === 0 &&
-                [1, 2].map((n) => (
-                  <div key={n} className="plate aspect-video">
-                    <div className="absolute inset-0 flex items-center justify-center p-4 text-center">
-                      <span className="annot">
-                        Match video {n}: add to MATCHES in src/data/badminton.ts
-                      </span>
-                    </div>
-                  </div>
-                ))}
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 };
