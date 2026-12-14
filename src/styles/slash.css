@@ -1,65 +1,97 @@
 /* ---------------------------------------------------------------------------
-   The site skin, after the Slash style on Refero. Loaded after mono.css and
-   overriding it: a near-black canvas, a didone serif for anything 28px and up
-   (Bodoni Moda standing in for Ivy Presto), Inter for everything else,
-   hairline borders instead of shadows, pill buttons, one copper accent kept
-   to category labels, and the gilded gradient only on data lines.
+   The site skin. Loaded after mono.css and overriding it. Colours after
+   actus.bio (off-white ground, grey panels, near-black text) with one
+   copper accent and the gilded gradient on medals; layout and type after actus.bio (Inter throughout,
+   rounded frames and cards, a corner nav tab), at the bottom of this file.
 
-   Dark only; Layout fixes data-theme="dark". Selectors lead with
+   Light only; Layout fixes data-theme="light". Selectors lead with
    `main.flight.mono[data-theme]` so they outrank the mono theme rules no
    matter how the stylesheets are ordered in the bundle.
    --------------------------------------------------------------------------- */
 
+/* Light: actus.bio's off-white ground, grey panels and near-black ink, with
+   the copper kept (darkened to read on light). --strong is the strongest
+   text and filled-pill colour, --on-strong what sits on it, --tint the
+   colour faint overlays are mixed from. */
 main.flight.mono[data-theme] {
-  --ink: 240 11% 3.5%; /* #08080a obsidian */
-  --ink-raised: 228 12% 8%; /* #121317 carbon */
-  --rule: 230 10% 12.2%; /* #1c1d22 graphite */
-  --rule-strong: 228 10% 20%; /* #2e3038 slate */
-  --line: 231 14% 90%; /* #e2e3e9 bone */
-  --line-dim: 229 8% 60%; /* #9194a1 fog */
-  --line-faint: 229 7% 50%; /* #777a88 steel */
-  --plot: 0 0% 100%;
-  --plot-soft: 231 14% 90%;
-  --copper: #cc9166;
-  --card: #040406;
+  --ink: 0 0% 96.9%; /* #f7f7f7 */
+  --ink-raised: 0 0% 92.9%; /* #ededed */
+  --rule: 0 0% 87%; /* #dedede */
+  --rule-strong: 0 0% 76%;
+  --line: 0 0% 14%; /* #242424 */
+  --line-dim: 0 0% 34%;
+  --line-faint: 0 0% 45%;
+  --plot: 0 0% 7%;
+  --plot-soft: 0 0% 14%;
+  --copper: #9a5b2f;
+  --card: #fff;
+  --strong: #111;
+  --on-strong: #fff;
+  --tint: 0 0 0;
   --gilded: linear-gradient(103deg, #ae9357, #fff0cc 40%, #ae9357 70%);
   background-image: none;
-  color-scheme: dark;
+  color-scheme: light;
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 html:has(main.flight.mono[data-theme]) body {
-  background: #08080a;
+  background: #f7f7f7;
+}
+/* The nav tab and the footer stay dark, as on actus: the old dark tokens,
+   re-pointed inside them. */
+main.flight.mono[data-theme] .nav-tab,
+main.flight.mono[data-theme] .site-footer {
+  --ink: 240 11% 3.5%;
+  --ink-raised: 228 12% 8%;
+  --rule: 230 10% 12.2%;
+  --rule-strong: 228 10% 20%;
+  --line: 231 14% 90%;
+  --line-dim: 229 8% 60%;
+  --line-faint: 229 7% 50%;
+  --copper: #cc9166;
+  --strong: #fff;
+  --on-strong: #000;
+  --tint: 255 255 255;
+  color-scheme: dark;
 }
 
 /* --- Type ------------------------------------------------------------------ */
 
+/* After actus.bio: one neo-grotesk for everything, set large and tight for
+   titles, plain for the rest. */
 main.flight.mono[data-theme] h1,
 main.flight.mono[data-theme] h2 {
-  font-family: "Bodoni Moda", "Didot", serif;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: #fff;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--strong);
 }
 main.flight.mono[data-theme] h1 {
-  font-size: clamp(2.75rem, 6vw, 4rem); /* 64px */
-  line-height: 1.05;
-}
-main.flight.mono[data-theme] h1.slash-display {
-  font-size: clamp(3.5rem, 8vw, 5.5rem); /* 88px, the home hero only */
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
   line-height: 1;
 }
-main.flight.mono[data-theme] h2 {
-  font-size: clamp(2.25rem, 4vw, 2.75rem); /* 44px */
-  line-height: 1.13;
+main.flight.mono[data-theme] h1.hero-title {
+  font-size: clamp(3.75rem, 11vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
 }
-/* Under 28px the serif gives way to the sans. */
+main.flight.mono[data-theme] h2.section-title {
+  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+  line-height: 0.95;
+}
+main.flight.mono[data-theme] h3.sub-title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+/* Small headings. */
 main.flight.mono[data-theme] h3 {
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.38;
   letter-spacing: -0.013em;
-  color: #fff;
+  color: var(--strong);
 }
 
 /* Labels: 13px Inter in sentence case, in place of the uppercase mono. */
@@ -72,7 +104,7 @@ main.flight.mono[data-theme] .annot {
   color: hsl(var(--line-dim));
 }
 main.flight.mono[data-theme] .annot-strong {
-  color: #fff;
+  color: var(--strong);
 }
 /* The nav reads a step larger, as Slash sets it. Hover and the current page
    turn white; no underline. */
@@ -82,7 +114,7 @@ main.flight.mono[data-theme] .site-nav .annot {
 }
 main.flight.mono[data-theme] .site-nav a:hover,
 main.flight.mono[data-theme] .site-nav a[aria-current="page"] {
-  color: #fff;
+  color: var(--strong);
 }
 
 /* Figures keep tabular digits, set in Inter rather than the mono. */
@@ -146,25 +178,25 @@ main.flight.mono[data-theme] .medal-silver {
 .flight .slash-btn {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #fff;
+  border: 1px solid var(--strong);
   border-radius: 9999px;
   padding: 10px 20px;
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.2;
-  color: #fff;
+  color: var(--strong);
   transition:
     background-color 160ms ease-out,
     color 160ms ease-out;
 }
 .flight .slash-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--tint) / 0.08);
 }
 /* The one filled white pill on a screen. */
 .flight .slash-btn-primary {
-  background: #fff;
-  color: #000;
+  background: var(--strong);
+  color: var(--on-strong);
 }
 .flight .slash-btn-primary:hover {
   background: hsl(var(--line));
@@ -177,11 +209,402 @@ main.flight.mono[data-theme] .medal-silver {
   transition: color 160ms ease-out;
 }
 .flight .slash-link:hover {
-  color: #fff;
+  color: var(--strong);
 }
 
 /* The competition record keeps its organisations' own colours. */
 main.flight.mono[data-theme] .honours img,
 main.flight.mono[data-theme] .honours svg {
   filter: none;
+}
+
+/* =========================================================================
+   The actus.bio format, in the site's own colours: a rounded hero frame,
+   a corner tile and nav tab, rounded frames and cards, a light band, and a
+   near-black footer.
+   ========================================================================= */
+
+html:has(main.flight) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(main.flight) {
+    scroll-behavior: auto;
+  }
+}
+.flight [id] {
+  scroll-margin-top: 1.5rem;
+}
+
+/* --- Nav tab ---------------------------------------------- */
+
+.flight .nav-tab {
+  position: fixed;
+  top: 2.75rem;
+  z-index: 40;
+  height: 2.75rem;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgb(var(--tint) / 0.09);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+.flight .nav-tab {
+  right: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem;
+}
+.flight .nav-link {
+  position: relative;
+  z-index: 1;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: hsl(var(--line-dim));
+  transition: color 200ms ease-out;
+}
+.flight .nav-link:hover,
+.flight .nav-link.is-active {
+  color: var(--strong);
+}
+/* The dot under the section in view. */
+.flight .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.12rem;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: var(--copper);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+.flight .nav-link.is-active::after {
+  opacity: 1;
+  transform: none;
+}
+.flight .nav-hover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 9px;
+  background: rgb(var(--tint) / 0.1);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+/* First landing: appear in place instead of sliding from the last spot. */
+.flight .nav-hover-jump {
+  transition: opacity 180ms ease-out;
+}
+@media (max-width: 640px) {
+  .flight .nav-tab {
+    top: 1.25rem;
+  }
+  .flight .nav-tab {
+    right: 1.25rem;
+  }
+  .flight .nav-link {
+    padding: 0.45rem 0.6rem;
+  }
+}
+
+/* --- Hero frame ------------------------------------------------------------- */
+
+/* A rounded panel that almost fills the screen, with a border of page
+   background all round. Contents rest at its bottom. */
+.flight .hero-frame {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100svh - 2 * 1.875rem);
+  margin: 1.875rem;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid hsl(var(--rule));
+  background: hsl(var(--ink-raised));
+  padding: 8rem 2.5rem 10vh;
+}
+@supports (height: 100lvh) {
+  .flight .hero-frame {
+    min-height: calc(100lvh - 2 * 1.875rem);
+  }
+}
+.flight .court-lines {
+  position: absolute;
+  inset: 6% 4%;
+  width: 92%;
+  height: 88%;
+  color: rgb(var(--tint) / 0.045);
+  pointer-events: none;
+}
+.flight .hero-card {
+  position: relative;
+  flex-shrink: 0;
+  width: min(100%, 26rem);
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.25);
+}
+@media (max-width: 640px) {
+  .flight .hero-frame {
+    margin: 0.75rem;
+    min-height: calc(100svh - 1.5rem);
+    padding: 7rem 1.25rem 2.5rem;
+  }
+}
+
+/* --- Sections, frames, cards ----------------------------------------------- */
+
+.flight .page-section {
+  padding: 8rem 0;
+}
+@media (min-width: 768px) {
+  .flight .page-section {
+    padding: 11rem 0;
+  }
+}
+.flight .frame {
+  border-radius: 28px;
+  background: hsl(var(--ink-raised));
+  border: 1px solid hsl(var(--rule));
+}
+.flight .card {
+  border-radius: 20px;
+  background: hsl(var(--ink-raised));
+  border: 1px solid hsl(var(--rule));
+  transition: border-color 200ms ease-out;
+}
+.flight .card:hover {
+  border-color: hsl(var(--rule-strong));
+}
+/* A small glass pill naming a card, in its corner. */
+.flight .glass-label {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.4rem 0.8rem;
+  background: rgb(var(--tint) / 0.07);
+  border: 1px solid rgb(var(--tint) / 0.08);
+  backdrop-filter: blur(10px);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--strong);
+}
+.flight .chip {
+  display: inline-flex;
+  border-radius: 9999px;
+  padding: 0.3rem 0.7rem;
+  background: rgb(var(--tint) / 0.06);
+  font-size: 0.75rem;
+  color: hsl(var(--line-dim));
+}
+
+/* Tab pills: a column of options, the picked one lit, its round + turned
+   into a −. A row that scrolls sideways on narrow screens. */
+.flight .tab-pills {
+  display: flex;
+  gap: 0.375rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.25rem;
+}
+@media (min-width: 1024px) {
+  .flight .tab-pills {
+    flex-direction: column;
+    padding: 1.25rem 0 1.25rem 1.25rem;
+  }
+}
+.flight .tab-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  padding: 0.5rem 1.1rem 0.5rem 0.5rem;
+  background: rgb(var(--tint) / 0.05);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: hsl(var(--line-dim));
+  white-space: nowrap;
+  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+.flight .tab-pill:hover {
+  background: rgb(var(--tint) / 0.1);
+  color: var(--strong);
+}
+.flight .tab-pill[aria-selected="true"] {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.flight .tab-pill-icon {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.flight .tab-panel {
+  animation: enter-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+main.flight.mono[data-theme] h3.record-title {
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--strong);
+}
+/* The lighter panel inside a frame. */
+.flight .inner-panel {
+  border-radius: 20px;
+  background: rgb(var(--tint) / 0.035);
+  border: 1px solid rgb(var(--tint) / 0.06);
+  padding: 2rem 1.25rem 1.75rem;
+}
+@media (min-width: 640px) {
+  .flight .inner-panel {
+    padding: 2.5rem 2.5rem 2.25rem;
+  }
+}
+/* A medal won, as a small chip in its metal: the event's name on gold or
+   silver. */
+.flight .medal-chip {
+  display: inline-flex;
+  border-radius: 9999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #000;
+}
+.flight .medal-chip-gold {
+  background: var(--gilded);
+}
+.flight .medal-chip-silver {
+  background: linear-gradient(103deg, #8e9099, #eceef2 40%, #8e9099 70%);
+}
+
+/* --- Footer ------------------------------------------------------------------ */
+
+.flight .site-footer {
+  position: relative;
+  background: #030304;
+}
+/* A copper hairline along the top, and a faint glow under it. */
+.flight .site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--copper), #fff0cc, var(--copper), transparent);
+}
+.flight .site-footer::after {
+  content: "";
+  position: absolute;
+  inset: 0 15% auto;
+  height: 6rem;
+  background: radial-gradient(50% 100% at 50% 0, rgba(204, 145, 102, 0.1), transparent);
+  pointer-events: none;
+}
+.flight .social-btn {
+  position: relative;
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgb(var(--tint) / 0.06);
+  border: 1px solid rgb(var(--tint) / 0.1);
+  color: var(--strong);
+}
+.flight .social-btn > svg {
+  position: relative;
+}
+.flight .social-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gilded);
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+.flight .social-btn:hover {
+  color: #000;
+}
+.flight .social-btn:hover::before {
+  opacity: 1;
+}
+/* An underline drawn in from the left on hover. */
+.flight .draw-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 280ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease-out;
+}
+.flight .draw-underline:hover {
+  background-size: 100% 1px;
+  color: var(--strong);
+}
+
+/* --- Motion -------------------------------------------------------------------- */
+
+/* Page load: the nav, then the hero top down. Each piece fades in, rises a
+   few px and un-blurs. */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.flight .enter {
+  animation: enter-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+/* Every other section: its contents fade in from the left as it scrolls
+   up, lightly staggered. Scroll-driven, so no script; browsers without it
+   show everything as is. */
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .flight .reveal > * {
+      animation: reveal-left linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .flight .reveal > *:nth-child(2) {
+      animation-range: entry 8% entry 63%;
+    }
+    .flight .reveal > *:nth-child(n + 3) {
+      animation-range: entry 16% entry 71%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight .enter,
+  .flight .tab-panel {
+    animation: none;
+  }
 }

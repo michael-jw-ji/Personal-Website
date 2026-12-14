@@ -1,98 +1,148 @@
-import { useEffect } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import "@/styles/flight.css";
 import { SHUTTLE_MOTION } from "@/lib/shuttle";
 import { SiteContext, type Site } from "./site";
-import Glass from "./Glass";
+import { GitHubIcon } from "./parts";
 
+const EMAIL = "m2ji@uwaterloo.ca";
+const RESUME = "/Resume%20-%20Michael%20Ji.pdf";
+
+/* The sections of the one page, in scroll order. */
 const NAV = [
-  { to: "/career", label: "Career" },
-  { to: "/badminton", label: "Badminton" },
-  { to: "/contact", label: "Contact" },
+  { id: "career", label: "Career" },
+  { id: "badminton", label: "Badminton" },
+  { id: "contact", label: "Contact" },
 ] as const;
 
-/* The frame every route shares: the nav pill and the close. The site is
-   dark only, after the Slash style, so the theme is fixed here. */
+const CONTACTS = [
+  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: "LinkedIn", value: "michael-jw-ji", href: "https://linkedin.com/in/michael-jw-ji" },
+  { label: "GitHub", value: "michael-jw-ji", href: "https://github.com/michael-jw-ji" },
+  { label: "Resume", value: "PDF", href: RESUME },
+] as const;
+
+const LinkedInIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>
+    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+  </svg>
+);
+
+/* The frame every route shares: the nav tab and the footer.
+   The site is one page; /career, /badminton and /contact land on their
+   section of it. */
 const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const to = (path: string) => `${base}${path}` || "/";
-  /* A new route starts at its top, the way a new page would. */
+  const [active, setActive] = useState<string | null>(null);
+  const [hover, setHover] = useState<{ x: number; w: number; on: boolean; jump: boolean }>(
+    { x: 0, w: 0, on: false, jump: true },
+  );
+
+  /* Land on the section the address names (#career, or the old /career
+     route), otherwise at the top of the page. */
+  useLayoutEffect(() => {
+    const id = hash.slice(1) || pathname.slice(base.length + 1);
+    const el = id ? document.getElementById(id) : null;
+    if (el) el.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash, base]);
+
+  /* The section in view lights its link. None on the hero. */
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const els = NAV.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const update = () => {
+      const hit = els.filter((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.4).pop();
+      setActive(hit?.id ?? null);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, [pathname]);
+
+  const glide = (e: React.MouseEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    setHover((h) => ({ x: el.offsetLeft, w: el.offsetWidth, on: true, jump: !h.on }));
+  };
 
   return (
     <SiteContext.Provider value={{ base, variant }}>
     <main
       className={`flight group/flight min-h-screen ${variant === "mono" ? "mono" : ""}`}
-      data-theme="dark"
+      data-theme="light"
       style={{ "--flight-ease": SHUTTLE_MOTION.ease } as React.CSSProperties}
     >
-      {/* A glass pill that floats over the page as it scrolls. */}
-      <div className="pointer-events-none sticky top-0 z-30">
-        {/* Page text blurs and dims as it scrolls under the nav, fading out
-            at the strip's lower edge so there is no hard line. */}
+      {/* Nav tab, top right. One shared pill glides behind the links on
+          hover; the section in view turns white with a dot under it. */}
+      <nav aria-label="Sections" className="nav-tab enter" style={{ "--d": "60ms" } as React.CSSProperties}>
         <div
-          aria-hidden
-          className="absolute inset-0 bg-[#08080a]/40 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
-        />
-        <Glass className="h-16 sm:h-20">
-        <div className="site-nav flex items-center gap-4 whitespace-nowrap rounded-full px-5 py-3 sm:gap-7 sm:px-8 sm:py-3.5">
-          <Link
-            to={to("")}
-            className="annot annot-strong transition-colors hover:text-[hsl(var(--plot))]"
-          >
-            Michael Ji
-          </Link>
-          <span className="hidden h-4 w-px bg-white/25 sm:block" aria-hidden />
-          <nav aria-label="Pages" className="flex items-center gap-4 sm:gap-7">
-            {NAV.map(({ to: path, label }) => (
-              <NavLink
-                key={path}
-                to={to(path)}
-                className={({ isActive }) =>
-                  `annot transition-colors hover:text-[hsl(var(--plot))] ${
-                    isActive ? "!text-[hsl(var(--plot))]" : ""
-                  }`
-                }
-              >
-                {label}
-              </NavLink>
-            ))}
-          </nav>
+          className="relative flex items-center"
+          onMouseLeave={() => setHover((h) => ({ ...h, on: false }))}
+        >
+          <span
+            aria-hidden
+            className={`nav-hover ${hover.on ? "opacity-100" : "opacity-0"} ${hover.jump ? "nav-hover-jump" : ""}`}
+            style={{ transform: `translateX(${hover.x}px)`, width: hover.w }}
+          />
+          {NAV.map(({ id, label }) => (
+            <Link
+              key={id}
+              to={`${to("/")}#${id}`}
+              onMouseEnter={glide}
+              onClick={() => document.getElementById(id)?.scrollIntoView()}
+              aria-current={active === id ? "true" : undefined}
+              className={`nav-link ${active === id ? "is-active" : ""}`}
+            >
+              {label}
+            </Link>
+          ))}
         </div>
-        </Glass>
-      </div>
+      </nav>
 
       <Outlet />
 
-      {/* ── Close ──────────────────────────────────────────────────────── */}
-      {/* The contact page is already this footer, in full. */}
-      {pathname !== to("/contact") && (
-      <footer className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[76rem] px-5 py-14 sm:px-8">
-          <p className="max-w-[48ch] text-2xl leading-[1.3] text-[hsl(var(--line))]">
-            Looking for software engineering work at startups and in fintech.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-x-3 gap-y-3">
-            <a
-              href="mailto:m2ji@uwaterloo.ca"
-              className="slash-btn slash-btn-primary"
-            >
-              Get in touch
-            </a>
-            <a
-              href="https://linkedin.com/in/michael-jw-ji"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="slash-btn"
-            >
-              LinkedIn
-            </a>
+      {/* Footer: near black, a copper hairline along its top. A line and
+          the social buttons on the left; every address, each under
+          its label, on the right. */}
+      <footer className="site-footer">
+        <div className="mx-auto grid max-w-[76rem] gap-12 px-5 pb-10 pt-16 sm:px-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className="max-w-[34ch] text-[hsl(var(--line-dim))]">
+              Software engineer and national-level badminton player, studying at the University of Waterloo.
+            </p>
+            <div className="mt-6 flex gap-3">
+              <a href="https://linkedin.com/in/michael-jw-ji" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-btn">
+                <LinkedInIcon />
+              </a>
+              <a href="https://github.com/michael-jw-ji" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-btn">
+                <GitHubIcon />
+              </a>
+            </div>
           </div>
+          <dl className="grid grid-cols-2 gap-x-14 gap-y-7">
+            {CONTACTS.map(({ label, value, href }) => (
+              <div key={label}>
+                <dt className="text-xs text-[hsl(var(--line-faint))]">{label}</dt>
+                <dd className="mt-1.5">
+                  <a
+                    href={href}
+                    {...(!href.startsWith("mailto:") && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="draw-underline text-sm text-[hsl(var(--line))]"
+                  >
+                    {value}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="mx-auto flex max-w-[76rem] items-center justify-between gap-6 border-t border-[hsl(var(--rule))] px-5 py-6 text-xs text-[hsl(var(--line-faint))] sm:px-8">
+          <span>© {new Date().getFullYear()} Michael Ji</span>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="transition-colors hover:text-[var(--strong)]">
+            Back to top
+          </button>
         </div>
       </footer>
-      )}
     </main>
     </SiteContext.Provider>
   );

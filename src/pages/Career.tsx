@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { experiences } from "@/data/experiences";
 import { featuredProjects, moreProjects } from "@/data/projects";
 import { PUBLICATIONS, SELF } from "@/data/publications";
 import { CERTIFICATIONS, EDUCATION } from "@/data/education";
-import { PageIntro, SectionTitle, ShuttleBullet } from "@/components/flight/parts";
+import { GitHubIcon, SectionHead, SectionTitle, ShuttleBullet } from "@/components/flight/parts";
 
 /* Display order for the projects grid, strongest first. */
 const PROJECT_ORDER = [
@@ -31,124 +32,106 @@ const spell = (n: number, capital = false) => {
   return capital ? word[0].toUpperCase() + word.slice(1) : word;
 };
 
-/* Most recent first. The canonical array is chronological so ranks and
-   ordering stay stable for the other theme; this surface reverses it,
-   because the role a recruiter weighs most is the current one. */
+/* Most recent first: the role a recruiter weighs most is the current one. */
 const timeline = [...experiences].reverse();
+
+/** Experience as a closer look: a column of company pills, the picked one
+    lit, and its role in the panel beside them. */
+const ExperienceFrame = () => {
+  const [picked, setPicked] = useState(0);
+  const exp = timeline[picked];
+  return (
+    <div className="frame grid gap-8 p-3 sm:p-4 lg:grid-cols-[auto_1fr] lg:gap-12">
+      <div role="tablist" aria-label="Internships" className="tab-pills">
+        {timeline.map((e, i) => (
+          <button
+            key={e.id}
+            type="button"
+            role="tab"
+            id={`exp-tab-${e.id}`}
+            aria-selected={i === picked}
+            aria-controls="exp-panel"
+            onClick={() => setPicked(i)}
+            className="tab-pill"
+          >
+            <span className="tab-pill-icon" aria-hidden>
+              {i === picked ? "−" : "+"}
+            </span>
+            {e.company}
+          </button>
+        ))}
+      </div>
+
+      <div
+        id="exp-panel"
+        role="tabpanel"
+        aria-labelledby={`exp-tab-${exp.id}`}
+        key={exp.id}
+        className="tab-panel min-w-0 px-3 pb-6 sm:px-4 lg:min-h-[30rem] lg:py-8 lg:pr-10"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <p className="text-sm text-[hsl(var(--line-faint))]">
+              {exp.periodShort}, {exp.location}
+            </p>
+            <p className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[var(--strong)]">
+              {exp.role}
+            </p>
+            <p className="mt-1 text-[hsl(var(--line-dim))]">{exp.company}</p>
+          </div>
+          <img
+            src={exp.logo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="full-colour h-auto max-h-20 w-auto max-w-[9rem] object-contain"
+          />
+        </div>
+        <ul className="mt-7 space-y-2.5">
+          {exp.achievements.map((a) => (
+            <li
+              key={a}
+              className="flex max-w-[74ch] items-start gap-2.5 text-[0.9375rem] leading-relaxed text-[hsl(var(--line-dim))]"
+            >
+              <ShuttleBullet />
+              <span>{a}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-7 flex flex-wrap gap-2">
+          {exp.skills.map((s) => (
+            <span key={s} className="chip">
+              {s}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Career = () => {
   return (
-    <>
-      <PageIntro
-        eyebrow="Career"
-        title="Engineering, projects and research"
-        lede={`${spell(experiences.length, true)} internships across AI, data and infrastructure, the projects I build on my own time, and ${spell(PUBLICATIONS.length)} NeurIPS 2026 workshop papers.`}
-      />
-
-      {/* ── Education ──────────────────────────────────────────────────── */}
-      <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
-          <SectionTitle title="Education" />
-
-          <div className="grid gap-x-8 gap-y-3 border-t border-[hsl(var(--rule))] py-7 md:grid-cols-[13rem_1fr]">
-            <div className="flex items-start gap-3">
-              <span className="datum mt-1.5 shrink-0" aria-hidden />
-              <div className="min-w-0">
-                <p className="font-medium leading-snug text-[hsl(var(--line))]">
-                  {EDUCATION.school}
-                </p>
-                <p className="num mt-1 text-xs text-[hsl(var(--line-faint))]">
-                  {EDUCATION.period}
-                </p>
-              </div>
-            </div>
-
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-[hsl(var(--plot))]">
-                {EDUCATION.degree}
-              </p>
-              <p className="annot mt-5">Activities</p>
-              <ul className="mt-2 space-y-2">
-                {EDUCATION.activities.map((activity) => (
-                  <li
-                    key={activity}
-                    className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-[hsl(var(--line-dim))]"
-                  >
-                    <ShuttleBullet />
-                    <span>{activity}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+    <section id="career" className="page-section">
+      <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
+        <div className="reveal">
+          <SectionHead
+            title="Career"
+            lede={`${spell(experiences.length, true)} internships across AI, data and infrastructure, the projects I build on my own time, and ${spell(PUBLICATIONS.length)} NeurIPS 2026 workshop papers.`}
+          />
         </div>
-      </section>
 
-      {/* ── Experience ─────────────────────────────────────────────────── */}
-      <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
+        {/* ── Experience ─────────────────────────────────────────────── */}
+        <div className="reveal">
           <SectionTitle
             title="Experience"
-            aside={<span className="annot">{timeline.length} roles</span>}
+            aside={<span className="text-sm text-[hsl(var(--line-faint))]">{timeline.length} roles</span>}
           />
-
-          <ol className="space-y-px">
-            {timeline.map((exp) => (
-              <li
-                key={exp.id}
-                className="group grid gap-x-8 gap-y-3 border-t border-[hsl(var(--rule))] py-7 md:grid-cols-[13rem_1fr]"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="datum mt-1.5 shrink-0" aria-hidden />
-                  <div className="min-w-0">
-                    <p className="font-medium leading-snug text-[hsl(var(--line))]">
-                      {exp.company}
-                    </p>
-                    <p className="num mt-1 text-xs text-[hsl(var(--line-faint))]">
-                      {exp.periodShort}
-                    </p>
-                    <img
-                      src={exp.logo}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="full-colour mt-5 h-auto max-h-40 w-full max-w-[12rem] object-contain object-left"
-                    />
-                  </div>
-                </div>
-
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-[hsl(var(--plot))]">
-                    {exp.role}
-                  </p>
-                  <ul className="mt-3 space-y-2">
-                    {exp.achievements.map((a) => (
-                      <li
-                        key={a}
-                        className="flex max-w-[74ch] items-start gap-2.5 text-[0.9375rem] leading-relaxed text-[hsl(var(--line-dim))]"
-                      >
-                        <ShuttleBullet />
-                        <span>{a}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="annot-list mt-4 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-                    {exp.skills.map((s) => (
-                      <span key={s} className="annot">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ExperienceFrame />
         </div>
-      </section>
 
-      {/* ── Projects ───────────────────────────────────────────────────── */}
-      <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
+        {/* ── Projects ───────────────────────────────────────────────── */}
+        <div className="reveal mt-28">
           <SectionTitle
             title="Projects"
             aside={
@@ -156,169 +139,126 @@ const Career = () => {
                 href="https://github.com/michael-jw-ji"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="annot transition-colors hover:text-[hsl(var(--plot))]"
+                className="draw-underline text-sm text-[hsl(var(--line-dim))]"
               >
-                All repositories ↗
+                All repositories
               </a>
             }
           />
-
-          <ul className="grid gap-x-12 gap-y-px md:grid-cols-2">
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {allProjects.map((p) => (
-              <li
-                key={p.id}
-                className="border-t border-[hsl(var(--rule))] py-6"
-              >
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-medium text-[hsl(var(--line))]">
-                    {p.title}
-                  </h3>
+              <li key={p.id} className="card flex min-h-[17rem] flex-col p-3">
+                <div className="flex items-center justify-between gap-3">
+                  <h4 className="glass-label">{p.title}</h4>
                   {p.github && p.github !== "#" ? (
                     <a
                       href={p.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="annot inline-flex shrink-0 items-center gap-1.5 transition-colors hover:text-[hsl(var(--plot))]"
+                      className="glass-label inline-flex items-center gap-1.5 transition-colors hover:bg-[var(--strong)] hover:text-[var(--on-strong)]"
                     >
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-current" aria-hidden>
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-                      </svg>
+                      <GitHubIcon className="h-3.5 w-3.5" />
                       GitHub
                     </a>
                   ) : (
-                    <span className="annot shrink-0">Private</span>
+                    <span className="glass-label text-[hsl(var(--line-faint))]">Private</span>
                   )}
                 </div>
-                <div className="annot-list mt-2 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-                  {p.tech.slice(0, 6).map((t) => (
-                    <span key={t} className="annot">
-                      {t}
-                    </span>
-                  ))}
+                <div className="mt-auto px-3 pb-3 pt-10">
+                  <p className="text-[0.9375rem] leading-relaxed text-[hsl(var(--line))]">
+                    {p.description}
+                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-[hsl(var(--line-faint))]">
+                    {p.tech.slice(0, 6).join(", ")}
+                  </p>
                 </div>
-                <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[hsl(var(--line-dim))]">
-                  {p.description}
-                </p>
               </li>
             ))}
           </ul>
         </div>
-      </section>
 
-      {/* ── Publications ───────────────────────────────────────────────── */}
-      <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
-          <SectionTitle
-            title="Publications"
-            aside={
-              <span className="annot">{PUBLICATIONS.length} papers</span>
-            }
-          />
-
-          <ol className="space-y-px">
+        {/* ── Publications ───────────────────────────────────────────── */}
+        <div className="reveal mt-28">
+          <SectionTitle title="Research" />
+          <ol className="grid gap-x-10 gap-y-12 md:grid-cols-2">
             {PUBLICATIONS.map((pub) => (
-              <li
-                key={pub.title}
-                className="grid gap-x-8 gap-y-3 border-t border-[hsl(var(--rule))] py-7 md:grid-cols-[13rem_1fr]"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="datum mt-1.5 shrink-0" aria-hidden />
-                  <div className="min-w-0">
-                    <p className="num text-xs text-[hsl(var(--line-faint))]">
-                      {pub.year}
-                    </p>
-                    <p className="mt-1 text-sm leading-snug slash-copper">
-                      {pub.venueShort}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="min-w-0">
-                  <h3 className="max-w-[60ch] text-lg font-medium leading-snug text-[hsl(var(--line))]">
-                    {pub.title}
-                  </h3>
-
-                  {/* The byline, in submission order. Michael takes the line
-                      colour and a weight step so his position is findable at
-                      a glance without the order being altered to flatter it.
-                      Commas are rendered between names rather than joined
-                      into one string, so the emphasis can sit on the name
-                      alone. */}
-                  <p className="mt-2 max-w-[72ch] text-sm leading-relaxed text-[hsl(var(--line-faint))]">
-                    {pub.authors.map((name, n) => (
-                      <span key={name}>
-                        {n > 0 && ", "}
-                        <span
-                          className={
-                            name === SELF
-                              ? "font-medium text-[hsl(var(--line))]"
-                              : undefined
-                          }
-                        >
-                          {name}
-                        </span>
+              <li key={pub.title} className="border-t border-[hsl(var(--rule-strong))] pt-6">
+                <p className="text-sm slash-copper">
+                  {pub.venueShort}, {pub.year}
+                </p>
+                <h4 className="mt-3 text-lg font-medium leading-snug text-[var(--strong)]">
+                  {pub.title}
+                </h4>
+                {/* The byline in submission order; his own name is lit so it
+                    is findable without reordering anything. */}
+                <p className="mt-3 text-sm leading-relaxed text-[hsl(var(--line-faint))]">
+                  {pub.authors.map((name, n) => (
+                    <span key={name}>
+                      {n > 0 && ", "}
+                      <span className={name === SELF ? "font-medium text-[hsl(var(--line))]" : undefined}>
+                        {name}
                       </span>
+                    </span>
+                  ))}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[hsl(var(--line-dim))]">
+                  {pub.venue}, NeurIPS {pub.year}
+                </p>
+                {pub.links.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {pub.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="chip transition-colors hover:bg-[var(--strong)] hover:text-[var(--on-strong)]"
+                      >
+                        {link.label}
+                      </a>
                     ))}
-                  </p>
-
-                  <p className="mt-1.5 max-w-[72ch] text-sm leading-relaxed text-[hsl(var(--line-dim))]">
-                    {pub.venue}, NeurIPS {pub.year}
-                  </p>
-
-                  {pub.links.length > 0 && (
-                    <div className="annot-list mt-3 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-                      {pub.links.map((link) => (
-                        <a
-                          key={link.href}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="annot transition-colors hover:text-[hsl(var(--plot))]"
-                        >
-                          {link.label} ↗
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </li>
             ))}
           </ol>
         </div>
-      </section>
 
-      {/* ── Certifications ─────────────────────────────────────────────── */}
-      <section className="border-t border-[hsl(var(--rule))]">
-        <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8">
-          <SectionTitle title="Certifications" />
-
-          <ul className="space-y-px">
+        {/* ── Education and certifications ───────────────────────────── */}
+        <div className="reveal mt-28">
+          <SectionTitle title="Education" />
+          <ul className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            <li className="border-t border-[hsl(var(--rule-strong))] pt-6">
+              <p className="font-medium text-[var(--strong)]">{EDUCATION.school}</p>
+              <p className="mt-1 text-sm text-[hsl(var(--line-dim))]">{EDUCATION.degree}</p>
+              <p className="mt-1 text-sm text-[hsl(var(--line-faint))]">{EDUCATION.period}</p>
+              <ul className="mt-4 space-y-1.5">
+                {EDUCATION.activities.map((activity) => (
+                  <li key={activity} className="flex items-start gap-2.5 text-sm leading-relaxed text-[hsl(var(--line-dim))]">
+                    <ShuttleBullet />
+                    <span>{activity}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
             {CERTIFICATIONS.map((cert) => (
-              <li
-                key={cert.issuer}
-                className="grid gap-x-8 gap-y-3 border-t border-[hsl(var(--rule))] py-7 md:grid-cols-[13rem_1fr]"
-              >
+              <li key={cert.issuer} className="border-t border-[hsl(var(--rule-strong))] pt-6">
                 <div className="flex items-center gap-3">
                   <img
                     src={cert.logo}
                     alt=""
-                    width={40}
-                    height={40}
+                    width={32}
+                    height={32}
                     loading="lazy"
                     decoding="async"
-                    className="full-colour h-10 w-10 shrink-0 border border-[hsl(var(--rule))] object-cover"
+                    className="full-colour h-8 w-8 shrink-0 rounded-md object-cover"
                   />
-                  <p className="font-medium leading-snug text-[hsl(var(--line))]">
-                    {cert.issuer}
-                  </p>
+                  <p className="font-medium text-[var(--strong)]">{cert.issuer}</p>
                 </div>
-                <ul className="min-w-0 space-y-2">
+                <ul className="mt-4 space-y-1.5">
                   {cert.courses.map((course) => (
-                    <li
-                      key={course}
-                      className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-[hsl(var(--line-dim))]"
-                    >
-                      <span className="datum mt-1.5 shrink-0" aria-hidden />
+                    <li key={course} className="flex items-start gap-2.5 text-sm leading-relaxed text-[hsl(var(--line-dim))]">
+                      <ShuttleBullet />
                       <span>{course}</span>
                     </li>
                   ))}
@@ -327,9 +267,8 @@ const Career = () => {
             ))}
           </ul>
         </div>
-      </section>
-
-    </>
+      </div>
+    </section>
   );
 };
 

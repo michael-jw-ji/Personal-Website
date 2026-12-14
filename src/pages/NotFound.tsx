@@ -13,7 +13,6 @@ const NotFound = () => {
   return (
     <>
       <PageIntro
-        eyebrow="404"
         title="Out."
         lede={`Nothing lives at ${pathname}. That one landed past the baseline.`}
       />
@@ -37,7 +36,7 @@ const NotFound = () => {
             Back to home
           </Link>
           <Link
-            to="/career"
+            to="/#career"
             className="slash-btn"
           >
             Career

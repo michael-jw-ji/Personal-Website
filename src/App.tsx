@@ -5,9 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import MonoSite from "./components/flight/MonoSite";
 import Index from "./pages/Index";
-import Career from "./pages/Career";
-import Badminton from "./pages/Badminton";
-import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -21,9 +18,10 @@ const App = () => (
         <Routes>
           <Route element={<MonoSite />}>
             <Route path="/" element={<Index />} />
-            <Route path="/career" element={<Career />} />
-            <Route path="/badminton" element={<Badminton />} />
-            <Route path="/contact" element={<Contact />} />
+            {/* One page; the old page addresses land on their section. */}
+            <Route path="/career" element={<Index />} />
+            <Route path="/badminton" element={<Index />} />
+            <Route path="/contact" element={<Index />} />
             <Route path="/extras" element={<Navigate to="/badminton" replace />} />
             <Route path="*" element={<NotFound />} />
           </Route>

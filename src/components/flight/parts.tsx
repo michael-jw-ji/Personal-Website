@@ -1,5 +1,4 @@
 import shuttlecock from "@/assets/shuttlecock.png";
-import { useSite } from "./site";
 
 /**
  * The supplied shuttlecock illustration, cut out of its background by
@@ -19,50 +18,41 @@ export const ShuttleBullet = () => (
   />
 );
 
-/** A numbered section heading, with an annotation on the right. */
+/** A subsection heading inside one of the page's sections, with an optional
+    note on the right. */
 export const SectionTitle = ({
   title,
   aside,
-  as: Tag = "h2",
 }: {
   title: string;
   aside?: React.ReactNode;
-  as?: "h1" | "h2";
-}) => {
-  const { variant } = useSite();
-  return (
-  <div className="mb-10 flex items-baseline justify-between gap-6">
-    {/* The mono skin numbers its sections; the number is a CSS counter, so
-        reordering sections never leaves a stale figure behind. */}
-    {variant === "mono" && <span className="annot section-no" aria-hidden />}
-    <Tag className="mr-auto text-[hsl(var(--line))]">
-      {title}
-    </Tag>
+}) => (
+  <div className="mb-8 flex items-baseline justify-between gap-6">
+    <h3 className="sub-title mr-auto">{title}</h3>
     {aside}
   </div>
-  );
-};
+);
 
-/** The top of a secondary page: what it is, in one line, under the name. */
-export const PageIntro = ({
-  eyebrow,
-  title,
-  lede,
-}: {
-  eyebrow: string;
-  title: string;
-  lede: string;
-}) => (
-  <section className="mx-auto max-w-[76rem] px-5 pb-12 pt-12 sm:px-8 sm:pt-16">
-    <p className="annot flex items-baseline gap-2">
-      <span className="datum shrink-0" aria-hidden />
-      {eyebrow}
-    </p>
-    <h1 className="mt-4">
-      {title}
-    </h1>
+/** The top of one of the page's sections: a big title and one line under it. */
+export const SectionHead = ({ title, lede }: { title: string; lede: string }) => (
+  <div className="mb-16 max-w-[44rem]">
+    <h2 className="section-title">{title}</h2>
+    <p className="mt-5 text-lg leading-[1.5] text-[hsl(var(--line-dim))]">{lede}</p>
+  </div>
+);
+
+/** The top of a page of its own (only the 404 now). */
+export const PageIntro = ({ title, lede }: { title: string; lede: string }) => (
+  <section className="mx-auto max-w-[76rem] px-5 pb-12 pt-32 sm:px-8 sm:pt-40">
+    <h1>{title}</h1>
     <p className="mt-5 max-w-[58ch] text-lg leading-[1.5] text-[hsl(var(--line-dim))]">
       {lede}
     </p>
   </section>
+);
+
+export const GitHubIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
+  <svg viewBox="0 0 16 16" className={`${className} fill-current`} aria-hidden>
+    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+  </svg>
 );
