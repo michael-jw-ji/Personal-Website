@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import headshot from "@/assets/headshot.jpg";
 import { experiences } from "@/data/experiences";
 import Career from "./Career";
@@ -18,27 +19,53 @@ const at = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 /* A badminton court seen from above, in metres (BWF Laws): 13.4 by 6.1, the
    singles sidelines 0.46 in, the long service lines 0.76 in, the short
    service lines 1.98 either side of the net, and the centre lines. */
+const COURT_LINES = [
+  "M6.7 0V6.1",
+  "M4.72 0V6.1",
+  "M8.68 0V6.1",
+  "M0 3.05H4.72",
+  "M8.68 3.05H13.4",
+  "M0 0.46H13.4",
+  "M0 5.64H13.4",
+  "M0.76 0V6.1",
+  "M12.64 0V6.1",
+  "M0 0H13.4V6.1H0Z",
+];
+
 const CourtLines = () => (
-  <svg
-    viewBox="-0.6 -0.6 14.6 7.3"
-    preserveAspectRatio="xMidYMid meet"
-    className="court-lines"
-    aria-hidden
-  >
+  <svg viewBox="-0.6 -0.6 14.6 7.3" className="court-lines" aria-hidden>
     <g fill="none" stroke="currentColor" strokeWidth={0.03}>
-      <rect x={0} y={0} width={13.4} height={6.1} />
-      <path d="M0 0.46H13.4M0 5.64H13.4M0.76 0V6.1M12.64 0V6.1M4.72 0V6.1M8.68 0V6.1M0 3.05H4.72M8.68 3.05H13.4" />
-      <path d="M6.7 0V6.1" strokeWidth={0.05} />
+      {COURT_LINES.map((d) => (
+        <path key={d} d={d} />
+      ))}
     </g>
   </svg>
 );
 
-const Index = () => (
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const Index = () => {
+  /* The court leans a few degrees toward a mouse pointer. */
+  const court = useRef<HTMLDivElement>(null);
+  const tilt = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse" || !court.current || reducedMotion()) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - box.left) / box.width - 0.5;
+    const ny = (e.clientY - box.top) / box.height - 0.5;
+    court.current.style.transform = `perspective(1400px) rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 10).toFixed(2)}deg)`;
+  };
+  const untilt = () => {
+    if (court.current) court.current.style.transform = "";
+  };
+
+  return (
   <>
     {/* The hero: one rounded frame, inset from the screen edges. The name
         sits at its bottom left, the photo at its bottom right. */}
-    <section className="hero-frame">
-      <CourtLines />
+    <section className="hero-frame" onPointerMove={tilt} onPointerLeave={untilt}>
+      <div ref={court} className="hero-court">
+        <CourtLines />
+      </div>
       <div className="relative z-10 flex w-full flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
           <p className="enter text-sm text-[hsl(var(--line-dim))]" style={at(120)}>
@@ -86,6 +113,7 @@ const Index = () => (
     <Badminton />
     <Contact />
   </>
-);
+  );
+};
 
 export default Index;

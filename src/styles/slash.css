@@ -336,15 +336,25 @@ html:has(main.flight) {
     min-height: calc(100lvh - 2 * 1.875rem);
   }
 }
-.flight .court-lines {
+/* The court sits in its own layer, which leans toward the mouse. */
+.flight .hero-court {
   position: absolute;
   inset: 6% 4%;
-  width: 92%;
-  height: 88%;
-  color: rgb(var(--tint) / 0.045);
   pointer-events: none;
 }
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 .flight .hero-card {
+.flight .court-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgb(var(--tint) / 0.06);
+  /* Show the court only in the open middle, not behind the name or the photo. */
+  -webkit-mask-image: linear-gradient(to right, transparent 30%, #000 50%, #000 62%, transparent 82%);
+  mask-image: linear-gradient(to right, transparent 30%, #000 50%, #000 62%, transparent 82%);
+}
+
   position: relative;
   flex-shrink: 0;
   width: min(100%, 26rem);
