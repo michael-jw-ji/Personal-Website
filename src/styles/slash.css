@@ -29,6 +29,8 @@ main.flight.mono[data-theme] {
   --on-strong: #fff;
   --tint: 0 0 0;
   --gilded: linear-gradient(103deg, #ae9357, #fff0cc 40%, #ae9357 70%);
+  /* The gold of the dotted "record" word, for selected and hovered things. */
+  --gold: linear-gradient(103deg, #cc9166, #f0d4a0 50%, #b8913f);
   background-image: none;
   color-scheme: light;
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -278,7 +280,7 @@ html:has(main.flight) {
   height: 3px;
   margin-left: -1.5px;
   border-radius: 50%;
-  background: var(--copper);
+  background: var(--gold);
   opacity: 0;
   transform: scale(0);
   transition: opacity 200ms ease-out, transform 200ms ease-out;
@@ -451,8 +453,8 @@ html:has(main.flight) {
   color: var(--strong);
 }
 .flight .tab-pill[aria-selected="true"] {
-  background: var(--strong);
-  color: var(--on-strong);
+  background: var(--gold);
+  color: #000;
 }
 .flight .tab-pill-icon {
   display: inline-flex;
@@ -559,7 +561,7 @@ main.flight.mono[data-theme] h3.record-title {
 }
 /* An underline drawn in from the left on hover. */
 .flight .draw-underline {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  background: var(--gold) 0 100% / 0 1px no-repeat;
   padding-bottom: 2px;
   transition: background-size 280ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease-out;
 }
