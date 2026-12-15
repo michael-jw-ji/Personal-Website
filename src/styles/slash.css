@@ -249,7 +249,7 @@ html:has(main.flight) {
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
 }
 .flight .nav-tab {
-  right: 2.75rem;
+  right: 4.375rem; /* the hero's margin plus padding, so it lines up with the photo */
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -308,7 +308,7 @@ html:has(main.flight) {
     top: 1.25rem;
   }
   .flight .nav-tab {
-    right: 1.25rem;
+    right: 2rem;
   }
   .flight .nav-link {
     padding: 0.45rem 0.6rem;
