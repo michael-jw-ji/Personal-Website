@@ -164,7 +164,16 @@ const Career = () => {
                     <span className="glass-label text-[hsl(var(--line-faint))]">Private</span>
                   )}
                 </div>
-                <div className="mt-auto px-3 pb-3 pt-10">
+                {p.image && (
+                  <img
+                    src={p.image}
+                    alt={`${p.title} screenshot`}
+                    loading="lazy"
+                    decoding="async"
+                    className="mt-3 aspect-[16/10] w-full rounded-xl border border-[hsl(var(--rule))] object-cover object-top"
+                  />
+                )}
+                <div className={`mt-auto px-3 pb-3 ${p.image ? "pt-5" : "pt-10"}`}>
                   <p className="text-[0.9375rem] leading-relaxed text-[hsl(var(--line))]">
                     {p.description}
                   </p>
