@@ -42,7 +42,7 @@ const Badminton = () => {
             {HONOURS.map((h) => (
               <li
                 key={h.label}
-                className={`grid gap-x-8 gap-y-2 border-t border-[hsl(var(--rule))] py-6 first:border-t-0 md:grid-cols-[18rem_1fr] ${
+                className={`grid gap-x-8 gap-y-2 border-t border-[hsl(var(--rule))] py-4 first:border-t-0 md:grid-cols-[18rem_1fr] ${
                   "results" in h ? "items-start" : "items-center"
                 }`}
               >

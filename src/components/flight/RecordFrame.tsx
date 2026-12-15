@@ -147,97 +147,100 @@ const RecordFrame = () => (
       </h3>
     </div>
 
+    {/* Each season folds to one line: the newest starts open, the rest
+        show their medals and open on click. */}
     <ol className="reveal mt-12">
       {SEASONS.slice()
         .reverse()
-        .map(({ season, medals }) => {
+        .map(({ season, medals }, i) => {
           const gold = medals.filter((m) => m.metal === "Gold").length;
           const silver = medals.length - gold;
           const videos = MATCHES.filter((m) => m.season === season);
           const photos = PHOTOS.filter((p) => p.season === season);
+          const tournaments = tournamentsOf(medals);
           return (
-            <li
-              key={season}
-              className="grid gap-x-10 gap-y-4 border-t border-[hsl(var(--rule-strong))] py-8 md:grid-cols-[11rem_1fr]"
-            >
-              <div>
-                <div className="md:sticky md:top-28">
+            <li key={season} className="border-t border-[hsl(var(--rule-strong))]">
+              <details className="season" open={i === 0}>
+                <summary className="grid grid-cols-[1fr_auto] items-center gap-x-10 gap-y-1 py-5 md:grid-cols-[11rem_1fr_auto]">
                   <h4 className="text-xl font-medium tabular-nums tracking-[-0.02em] text-[var(--strong)]">
                     {season.replace("-", "–")}
                   </h4>
-                  <p className="mt-1 text-sm text-[hsl(var(--line-faint))]">
-                    {[gold && plural(gold, "gold"), silver && plural(silver, "silver")]
+                  <p className="col-start-1 row-start-2 text-sm text-[hsl(var(--line-faint))] md:col-start-2 md:row-start-1">
+                    {[
+                      gold && plural(gold, "gold"),
+                      silver && plural(silver, "silver"),
+                    ]
                       .filter(Boolean)
                       .join(", ")}
                   </p>
-                </div>
-              </div>
+                  <span aria-hidden className="season-icon tab-pill-icon col-start-2 row-span-2 row-start-1 md:col-start-3 md:row-span-1" />
+                </summary>
 
-              <div className="min-w-0">
-                <ul>
-                  {tournamentsOf(medals).map(([tournament, won]) => (
-                    <li
-                      key={tournament}
-                      className="grid gap-x-4 gap-y-1.5 border-t border-[hsl(var(--rule))] py-3 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:items-center"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-sm text-[hsl(var(--line))]">{tournament.replace(/^\d{4} /, "")}</p>
-                        <p className="mt-0.5 text-xs text-[hsl(var(--line-faint))]">
-                          {MONTH.format(new Date(won[0].date))}
-                        </p>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {won.map((m) => (
-                          <span key={m.event} className={`medal-chip medal-chip-${m.metal.toLowerCase()}`}>
-                            {SHORT[m.event]}
-                          </span>
-                        ))}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-
-                {videos.length + photos.length > 0 && (
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {photos.map((p) => (
-                      <figure key={p.src}>
-                        <img
-                          src={p.src}
-                          alt={p.alt}
-                          loading="lazy"
-                          decoding="async"
-                          width={1920}
-                          height={1280}
-                          className="full-colour aspect-video w-full rounded-[14px] object-cover"
-                        />
-                        {p.caption && (
-                          <figcaption className="mt-2.5 text-sm font-medium text-[hsl(var(--line))]">
-                            {p.caption}
-                          </figcaption>
-                        )}
-                      </figure>
-                    ))}
-                    {videos.map((m) => (
-                      <figure key={m.youtubeId}>
-                        <div className="aspect-video overflow-hidden rounded-[14px] bg-black">
-                          <MatchVideo
-                            id={m.youtubeId}
-                            title={[m.title, m.event, m.year].filter(Boolean).join(", ")}
-                          />
+                <div className="min-w-0 pb-8 md:pl-[13.5rem]">
+                  <ul>
+                    {tournaments.map(([tournament, won]) => (
+                      <li
+                        key={tournament}
+                        className="grid gap-x-4 gap-y-1.5 border-t border-[hsl(var(--rule))] py-3 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:items-center"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm text-[hsl(var(--line))]">{tournament.replace(/^\d{4} /, "")}</p>
+                          <p className="mt-0.5 text-xs text-[hsl(var(--line-faint))]">
+                            {MONTH.format(new Date(won[0].date))}
+                          </p>
                         </div>
-                        <figcaption className="mt-2.5">
-                          <p className="text-sm font-medium text-[hsl(var(--line))]">{m.title}</p>
-                          {(m.event || m.year) && (
-                            <p className="mt-0.5 text-xs text-[hsl(var(--line-dim))]">
-                              {m.event} {m.year && <span className="slash-copper">{m.year}</span>}
-                            </p>
-                          )}
-                        </figcaption>
-                      </figure>
+                        <div className="flex flex-wrap gap-1.5">
+                          {won.map((m) => (
+                            <span key={m.event} className={`medal-chip medal-chip-${m.metal.toLowerCase()}`}>
+                              {SHORT[m.event]}
+                            </span>
+                          ))}
+                        </div>
+                      </li>
                     ))}
-                  </div>
-                )}
-              </div>
+                  </ul>
+                  {videos.length + photos.length > 0 && (
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {photos.map((p) => (
+                        <figure key={p.src}>
+                          <img
+                            src={p.src}
+                            alt={p.alt}
+                            loading="lazy"
+                            decoding="async"
+                            width={1920}
+                            height={1280}
+                            className="full-colour aspect-video w-full rounded-[14px] object-cover"
+                          />
+                          {p.caption && (
+                            <figcaption className="mt-2.5 text-sm font-medium text-[hsl(var(--line))]">
+                              {p.caption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
+                      {videos.map((m) => (
+                        <figure key={m.youtubeId}>
+                          <div className="aspect-video overflow-hidden rounded-[14px] bg-black">
+                            <MatchVideo
+                              id={m.youtubeId}
+                              title={[m.title, m.event, m.year].filter(Boolean).join(", ")}
+                            />
+                          </div>
+                          <figcaption className="mt-2.5">
+                            <p className="text-sm font-medium text-[hsl(var(--line))]">{m.title}</p>
+                            {(m.event || m.year) && (
+                              <p className="mt-0.5 text-xs text-[hsl(var(--line-dim))]">
+                                {m.event} {m.year && <span className="slash-copper">{m.year}</span>}
+                              </p>
+                            )}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </details>
             </li>
           );
         })}
