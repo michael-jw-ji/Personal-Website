@@ -4,7 +4,6 @@ import bwfLogo from "@/assets/bwf_logo.png";
 import panAmLogo from "@/assets/badminton_panam_logo.png";
 import panAmOnDark from "@/assets/badminton_panam_logo_ondark.png";
 import photo1 from "@/assets/badminton_photo_1.jpg";
-import photo2 from "@/assets/badminton_photo_2.jpg";
 
 export const MEDALS = {
   Gold: {
@@ -266,5 +265,4 @@ export const PHOTOS: Photo[] = [
     season: "2024-2025",
     caption: "OUA 2025",
   },
-  { src: photo2, alt: "Michael Ji jumping for an overhead shot in a badminton match" },
 ];

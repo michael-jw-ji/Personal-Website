@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HONOURS, MEDALS, PHOTOS } from "@/data/badminton";
+import { HONOURS, MEDALS } from "@/data/badminton";
 import { SectionHead, SectionTitle } from "@/components/flight/parts";
 import RecordFrame from "@/components/flight/RecordFrame";
 import shuttlecock from "@/assets/shuttlecock.png";
@@ -19,8 +19,6 @@ const CanadaFlag = () => (
     />
   </svg>
 );
-
-const LOOSE_PHOTOS = PHOTOS.filter((p) => !p.season);
 
 const Badminton = () => {
   const [resultsOpen, setResultsOpen] = useState(false);
@@ -194,23 +192,6 @@ const Badminton = () => {
           <div className="mt-6">
             <RecordFrame />
           </div>
-
-          {LOOSE_PHOTOS.length > 0 && (
-            <div className="reveal mt-6 grid gap-4 sm:grid-cols-2">
-              {LOOSE_PHOTOS.map((p) => (
-                <img
-                  key={p.src}
-                  src={p.src}
-                  alt={p.alt}
-                  loading="lazy"
-                  decoding="async"
-                  width={1920}
-                  height={1280}
-                  className="full-colour aspect-[3/2] w-full rounded-[20px] object-cover"
-                />
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
