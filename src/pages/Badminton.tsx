@@ -27,7 +27,7 @@ const Badminton = () => {
 
   return (
     <>
-      <section id="badminton" className="page-section">
+      <section id="badminton" className="page-section band-dark group/flight" data-theme="dark">
         <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
           <div className="reveal">
             <SectionHead

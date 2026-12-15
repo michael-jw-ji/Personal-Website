@@ -41,7 +41,8 @@ html:has(main.flight.mono[data-theme]) body {
 /* The nav tab and the footer stay dark, as on actus: the old dark tokens,
    re-pointed inside them. */
 main.flight.mono[data-theme] .nav-tab,
-main.flight.mono[data-theme] .site-footer {
+main.flight.mono[data-theme] .site-footer,
+main.flight.mono[data-theme] .band-dark {
   --ink: 240 11% 3.5%;
   --ink-raised: 228 12% 8%;
   --rule: 230 10% 12.2%;
@@ -505,6 +506,37 @@ main.flight.mono[data-theme] h3.record-title {
 }
 .flight .medal-chip-silver {
   background: linear-gradient(103deg, #8e9099, #eceef2 40%, #8e9099 70%);
+}
+
+/* --- Dark band ---------------------------------------------------------------- */
+
+/* One full-width section on near black, to break up the light page. Its
+   tokens are re-pointed with the nav and footer above. Above and below it the
+   page turns to black through a halftone: dots that grow until they merge,
+   instead of a hard change of colour. */
+.flight .band-dark {
+  position: relative;
+  /* Room for the 12rem fades on top of the neighbours' 8rem padding. */
+  margin: 4rem 0;
+  background: #030304;
+  color: hsl(var(--line));
+}
+.flight .band-dark::before,
+.flight .band-dark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12rem;
+  background: url("../assets/dot-fade.svg") 0 0 / 6px 12rem repeat-x;
+  pointer-events: none;
+}
+.flight .band-dark::before {
+  bottom: 100%;
+}
+.flight .band-dark::after {
+  top: 100%;
+  transform: scaleY(-1);
 }
 
 /* --- Footer ------------------------------------------------------------------ */

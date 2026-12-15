@@ -59,9 +59,9 @@ const DotWord = ({ children }: { children: string }) => {
       const ctx = cv.getContext("2d");
       if (!ctx) return;
       const grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, "#a8653a");
-      grad.addColorStop(0.5, "#c98f4f");
-      grad.addColorStop(1, "#8a6a2a");
+      grad.addColorStop(0, "#cc9166");
+      grad.addColorStop(0.5, "#f0d4a0");
+      grad.addColorStop(1, "#b8913f");
       ctx.fillStyle = grad;
       const step = Math.max(3, size / 13) * dpr;
       for (let y = step / 2; y < h; y += step)
