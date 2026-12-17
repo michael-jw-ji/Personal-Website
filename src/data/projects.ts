@@ -97,7 +97,7 @@ export const moreProjects: Project[] = [
     id: 11,
     title: "Insider Reading",
     description:
-      "Extracts insider transactions from SEC Form 4 filings with a 7B model, and ships a change only if a statistical gate says it is better.",
+      "Extracts insider transactions from SEC Form 4 filings with a 7B model, and keeps a change only when a statistical test shows it raises the score.",
     image: insiderReadingImage,
     tech: ["Python", "Qwen2.5", "LoRA", "Modal", "OpenTelemetry", "MCP"],
     github: "https://github.com/michael-jw-ji/insider-reading",
