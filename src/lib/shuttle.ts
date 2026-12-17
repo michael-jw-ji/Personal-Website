@@ -58,3 +58,54 @@ export const SHUTTLE_MOTION = {
  */
 export const SHUTTLE_PATH_M =
   "M0 0 L0.157 -0.201 L0.315 -0.402 L0.473 -0.603 L0.631 -0.804 L0.789 -1.004 L0.947 -1.204 L1.106 -1.404 L1.266 -1.604 L1.425 -1.803 L1.586 -2.002 L1.746 -2.2 L1.908 -2.398 L2.07 -2.596 L2.233 -2.792 L2.396 -2.988 L2.561 -3.184 L2.727 -3.378 L2.894 -3.571 L3.063 -3.763 L3.233 -3.953 L3.405 -4.142 L3.579 -4.329 L3.756 -4.513 L3.935 -4.695 L4.118 -4.873 L4.304 -5.048 L4.495 -5.217 L4.691 -5.381 L4.893 -5.538 L5.101 -5.685 L5.318 -5.82 L5.543 -5.94 L5.778 -6.04 L6.023 -6.113 L6.275 -6.151 L6.53 -6.148 L6.78 -6.098 L7.018 -6.005 L7.237 -5.874 L7.435 -5.713 L7.614 -5.531 L7.775 -5.333 L7.92 -5.123 L8.052 -4.905 L8.172 -4.679 L8.282 -4.449 L8.383 -4.214 L8.477 -3.976 L8.563 -3.736 L8.642 -3.493 L8.717 -3.249 L8.786 -3.003 L8.85 -2.756 L8.911 -2.508 L8.967 -2.259 L9.02 -2.009 L9.07 -1.759 L9.116 -1.507 L9.16 -1.256 L9.201 -1.004 L9.24 -0.751 L9.276 -0.499 L9.311 -0.246 L9.343 0.008";
+
+/**
+ * The same model as scripts/shuttle-trajectory.mjs, solved live so the 404
+ * page can let a visitor play the shot: a = -g*j - (g/vt^2)*|v|*v, RK4.
+ * Returns the flight as an SVG path in metres (y negative up, like
+ * SHUTTLE_PATH_M), its range, and its height as it passes `atM`. If it
+ * passes `atM` lower than `netHeight`, it stops there and drops: a net.
+ */
+export const solveFlight = (speedKmh: number, deg: number, atM: number, netHeight = 0, fromM = 0) => {
+  const g = 9.81;
+  const k = g / SHUTTLE_FACTS.terminalMs ** 2;
+  const accel = (s: number[]) => {
+    const v = Math.hypot(s[2], s[3]);
+    return [s[2], s[3], -k * v * s[2], -g - k * v * s[3]];
+  };
+  const dt = 0.004;
+  const add = (a: number[], b: number[], f: number) => a.map((x, i) => x + b[i] * f);
+  const rad = (deg * Math.PI) / 180;
+  const ms = speedKmh / 3.6;
+  // fromM: the height the racket meets the shuttle.
+  let s = [0, fromM, ms * Math.cos(rad), ms * Math.sin(rad)];
+  const pts: [number, number][] = [[0, fromM]];
+  let heightAt = 0;
+  let hitNet = false;
+  for (let t = 0; t < 12; t += dt) {
+    const k1 = accel(s);
+    const k2 = accel(add(s, k1, dt / 2));
+    const k3 = accel(add(s, k2, dt / 2));
+    const k4 = accel(add(s, k3, dt));
+    const next = s.map((x, i) => x + ((k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) * dt) / 6);
+    if (s[0] < atM && next[0] >= atM) {
+      heightAt = s[1] + ((atM - s[0]) / (next[0] - s[0])) * (next[1] - s[1]);
+      if (heightAt < netHeight) {
+        pts.push([atM, heightAt], [atM, 0]);
+        hitNet = true;
+        break;
+      }
+    }
+    if (next[1] < 0) {
+      // Land exactly on the floor between the last two steps.
+      const f = s[1] / (s[1] - next[1]);
+      pts.push([s[0] + f * (next[0] - s[0]), 0]);
+      break;
+    }
+    s = next;
+    if (Math.round(t / dt) % 10 === 0) pts.push([s[0], s[1]]);
+  }
+  const range = pts[pts.length - 1][0];
+  const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(3)} ${(-y).toFixed(3)}`).join(" ");
+  return { d, range, heightAt, hitNet };
+};

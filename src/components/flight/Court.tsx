@@ -1,98 +1,123 @@
+import { useRef } from "react";
 import { SHUTTLE_FACTS, SHUTTLE_PATH_M } from "@/lib/shuttle";
+import { COURT_LINES } from "@/lib/court";
 import { useDrawnOnView } from "@/hooks/use-drawn-on-view";
 
-/* Court line positions along its length, in metres from one baseline: the
-   baseline, the doubles long service line, the short service line, the net,
-   and the same three mirrored. BWF Laws of Badminton, court dimensions. */
+/* BWF Laws of Badminton, in metres. */
 const COURT_M = 13.4;
-const LINES_M = [0, 0.76, 4.72, 6.7, 8.68, 12.64, COURT_M];
+const WIDTH_M = 6.1;
 const NET_M = 6.7;
+const NET_HEIGHT_M = 1.524;
 const POST_HEIGHT_M = 1.55;
-/* Where the solved path ends, measured from its own launch point. */
-const RANGE_M = SHUTTLE_FACTS.rangeM;
-const GILDED_ID = "court-gilded";
+/* How high the flight's upright plane reaches; the solved apex is 6.15 m. */
+const SKY_M = 7.5;
+const GOLD_ID = "court-gold";
+
+const m = (n: number) => `calc(var(--u) * ${n})`;
 
 /**
- * A badminton court in side elevation, drawn to scale in metres, with the
- * solved shuttle flight over it. The flight draws once when the figure
- * scrolls into view. `launchAt` is the contact point in metres from the near
- * baseline; the landing point follows from the physics, so a launch far
- * enough forward lands out.
+ * A badminton court in 3D, drawn to scale in metres with CSS transforms: the
+ * floor lies flat, the net stands across it, and the solved flight is drawn
+ * on an upright plane down the middle of the court, so it reads as a shot
+ * travelling through space. The flight draws once when the figure scrolls
+ * into view. A mouse turns the court a little.
  */
 const Court = ({
   launchAt,
+  launchHeight = 0,
   caption,
+  flight,
+  shot = 0,
 }: {
   launchAt: number;
+  /** Where the racket meets the shuttle, in metres above the floor. */
+  launchHeight?: number;
   caption: React.ReactNode;
+  /** A flight to draw instead of the stored one, from solveFlight. */
+  flight?: { d: string; range: number };
+  /** Bumped on every new shot, so the arc draws itself again. */
+  shot?: number;
 }) => {
   const { ref, drawn } = useDrawnOnView<HTMLElement>();
-  const landAt = launchAt + RANGE_M;
+  const stage = useRef<HTMLDivElement>(null);
+  const landAt = launchAt + (flight?.range ?? SHUTTLE_FACTS.rangeM);
+
+  const orbit = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || !stage.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - box.left) / box.width - 0.5;
+    /* Six degrees either way: the frame is sized to hold every shot at both ends. */
+    stage.current.style.setProperty("--turn", `${(-18 + nx * 12).toFixed(1)}deg`);
+  };
 
   return (
-    <figure ref={ref} data-drawn={drawn} className="min-w-0">
-      <svg
-        viewBox="-0.4 -6.6 14.4 7.1"
-        className="court h-auto w-full text-[hsl(var(--line))]"
+    <figure ref={ref} data-drawn={drawn} className="court3d-fig min-w-0">
+      <div
+        className="court3d"
         aria-hidden="true"
+        onPointerMove={orbit}
+        onPointerLeave={() => stage.current?.style.removeProperty("--turn")}
       >
-        {/* The gilded gradient, kept to the one data line on the page. */}
-        <defs>
-          <linearGradient id={GILDED_ID} x1="0" x2="1" y1="0" y2="0.25">
-            <stop offset="0" stopColor="#ae9357" />
-            <stop offset="0.4" stopColor="#fff0cc" />
-            <stop offset="0.7" stopColor="#ae9357" />
-            <stop offset="1" stopColor="#bd9d4f" />
-          </linearGradient>
-        </defs>
-        {/* Floor, then a tick at every court line, 40 mm wide like the
-            real ones. */}
-        <line
-          x1={-0.4}
-          x2={14}
-          y1={0}
-          y2={0}
-          stroke="hsl(var(--rule-strong))"
-          strokeWidth={0.02}
-        />
-        {LINES_M.map((x) => (
-          <line
-            key={x}
-            x1={x}
-            x2={x}
-            y1={0}
-            y2={0.28}
-            stroke="currentColor"
-            strokeWidth={0.04}
-          />
-        ))}
-        <line
-          x1={NET_M}
-          x2={NET_M}
-          y1={0}
-          y2={-POST_HEIGHT_M}
-          stroke="currentColor"
-          strokeWidth={0.05}
-        />
-        <path
-          className="flight-arc"
-          d={SHUTTLE_PATH_M}
-          transform={`translate(${launchAt} 0)`}
-          pathLength={1}
-          fill="none"
-          stroke={`url(#${GILDED_ID})`}
-          strokeWidth={0.035}
-          strokeLinecap="round"
-        />
-        <circle cx={launchAt} cy={0} r={0.07} fill="currentColor" />
-        <circle
-          className="flight-land"
-          cx={landAt}
-          cy={0}
-          r={0.1}
-          fill="#ae9357"
-        />
-      </svg>
+        <div ref={stage} className="court3d-stage" style={{ width: m(COURT_M), height: m(WIDTH_M) }}>
+          {/* The floor, from above: lines, and the far court shaded gold,
+              where a shot has to land to be in. */}
+          {/* overflow visible: a shot that lands out is marked past the baseline. */}
+          <svg viewBox={`0 0 ${COURT_M} ${WIDTH_M}`} className="court3d-floor full-colour" overflow="visible">
+            <rect width={COURT_M} height={WIDTH_M} className="court3d-surface" />
+            <rect x={NET_M} width={COURT_M - NET_M} height={WIDTH_M} fill="#ae9357" opacity={0.12} />
+            <g fill="none" stroke="currentColor" strokeWidth={0.04}>
+              {COURT_LINES.map((d) => (
+                <path key={d} d={d} />
+              ))}
+            </g>
+            <g key={`land-${shot}`} className={`flight-land ${shot ? "is-shot" : ""}`} fill="#ae9357" stroke="#ae9357">
+              {/* The shot's shadow on the floor, from the racket to the mark. */}
+              <path d={`M${launchAt} ${WIDTH_M / 2}H${landAt}`} fill="none" strokeWidth={0.05} strokeDasharray="0.15 0.15" opacity={0.7} />
+              <circle cx={landAt} cy={WIDTH_M / 2} r={0.45} fill="none" strokeWidth={0.06} />
+              <circle cx={landAt} cy={WIDTH_M / 2} r={0.17} stroke="none" />
+            </g>
+          </svg>
+
+          {/* The net, standing across the court. */}
+          <div className="court3d-across" style={{ left: m(NET_M) }}>
+            <div className="court3d-upright court3d-net" style={{ width: m(WIDTH_M), height: m(POST_HEIGHT_M), top: m(-POST_HEIGHT_M) }}>
+              {/* The mesh hangs 0.76 m down from the tape. */}
+              <span className="court3d-mesh" style={{ top: m(POST_HEIGHT_M - NET_HEIGHT_M), height: m(0.76) }} />
+              <span className="court3d-tape" style={{ top: m(POST_HEIGHT_M - NET_HEIGHT_M) }} />
+            </div>
+          </div>
+
+          {/* The flight, on an upright plane down the centre line. */}
+          <div
+            className="court3d-upright"
+            style={{ left: 0, width: m(COURT_M), height: m(SKY_M), top: m(WIDTH_M / 2 - SKY_M) }}
+          >
+            <svg viewBox={`0 ${-SKY_M} ${COURT_M} ${SKY_M}`} className="court3d-sky full-colour" overflow="visible">
+              <defs>
+                <linearGradient id={GOLD_ID} x1="0" x2="1" y1="0" y2="0.25">
+                  <stop offset="0" stopColor="#ae9357" />
+                  <stop offset="0.4" stopColor="#d9b46a" />
+                  <stop offset="0.7" stopColor="#ae9357" />
+                  <stop offset="1" stopColor="#8a6a2a" />
+                </linearGradient>
+              </defs>
+              <path
+                key={`arc-${shot}`}
+                className={`flight-arc ${shot ? "is-shot" : ""}`}
+                d={flight?.d ?? SHUTTLE_PATH_M}
+                transform={`translate(${launchAt} 0)`}
+                pathLength={1}
+                fill="none"
+                stroke={`url(#${GOLD_ID})`}
+                strokeWidth={0.09}
+                strokeLinecap="round"
+              />
+              <circle cx={launchAt} cy={-launchHeight} r={0.12} fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+      </div>
       <figcaption className="annot mt-4 flex flex-wrap justify-between gap-x-6 gap-y-1">
         {caption}
       </figcaption>
