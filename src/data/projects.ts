@@ -1,6 +1,7 @@
 import atlasTradingViewImage from "@/assets/atlas_trading_view_website.png";
 import decyferImage from "@/assets/decyfer_website.png";
 import aegisImage from "@/assets/aegis.png";
+import baddieMatchImage from "@/assets/baddie_match.png";
 import goLedgerImage from "@/assets/go_ledger_console.png";
 import insiderReadingImage from "@/assets/insider_reading_workflow.png";
 
@@ -127,6 +128,7 @@ export const moreProjects: Project[] = [
     title: "Baddie Match",
     description:
       "Score and stats tracker for the Waterloo Warriors badminton team, rating players with TrueSkill from recorded match results.",
+    image: baddieMatchImage,
     tech: ["React", "Flask", "PostgreSQL", "SQLAlchemy", "TrueSkill", "Docker"],
     github: "https://github.com/uwbaddev/baddie-match",
     demo: "https://baddie-match.herokuapp.com/",
