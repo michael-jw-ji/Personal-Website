@@ -1,8 +1,6 @@
 import badmintonCanadaLogo from "@/assets/badminton_canada_logo.png";
-import badmintonCanadaOnDark from "@/assets/badminton_canada_logo_ondark.png";
 import bwfLogo from "@/assets/bwf_logo.png";
 import panAmLogo from "@/assets/badminton_panam_logo.png";
-import panAmOnDark from "@/assets/badminton_panam_logo_ondark.png";
 import photo1 from "@/assets/badminton_photo_1.jpg";
 
 export const MEDALS = {
@@ -19,6 +17,7 @@ export const MEDALS = {
       "2021 YONEX Prairie Junior Elite #2",
       "2020 Yonex Ontario Junior Elite",
       "2020 Yonex BC Junior Elite",
+      "2018 Yonex U11 & U13 Junior Development Team Qualifier",
     ],
     "Men's Doubles": [
       "2026 YONEX Canadian University College Championships - Individual Event",
@@ -36,7 +35,6 @@ export const MEDALS = {
       "2020 Yonex Quebec Junior Elite",
       "2019 Yonex Atlantic Junior Elite",
       "2019 YONEX Alberta Junior Elite",
-      "2018 Yonex U11 & U13 Junior Development Team Qualifier",
     ],
     "Mixed Doubles": [
       "2024 YONEX Québec Open",
@@ -95,6 +93,19 @@ export const GOLD_COUNT = Object.values(MEDALS.Gold).reduce(
   0,
 );
 
+/** The national circuit titles. Every one of them is listed season by
+    season in the record, so this heads the record instead of standing apart. */
+export const CIRCUIT = {
+  year: "2018-2026",
+  label: `${GOLD_COUNT}x National Circuit Champion`,
+  detail: "Singles, doubles and mixed",
+  profile:
+    "https://badmintoncanada.tournamentsoftware.com/player-profile/d8a15eb7-78bf-4665-970a-5a3a24855db7",
+  logo: badmintonCanadaLogo,
+  alt: "Badminton Canada",
+} as const;
+
+/** Representing Canada abroad and on the national team. */
 export const HONOURS = [
   {
     year: "2023-2024",
@@ -103,17 +114,6 @@ export const HONOURS = [
     profile: "https://bwfbadminton.com/player/85930/michael-ji",
     logo: bwfLogo,
     alt: "Badminton World Federation",
-  },
-  {
-    year: "2018-2026",
-    label: `${GOLD_COUNT}x National Circuit Champion`,
-    detail: "Singles · Doubles · Mixed",
-    profile:
-      "https://badmintoncanada.tournamentsoftware.com/player-profile/d8a15eb7-78bf-4665-970a-5a3a24855db7",
-    logo: badmintonCanadaLogo,
-    logoOnDark: badmintonCanadaOnDark,
-    alt: "Badminton Canada",
-    results: true,
   },
   {
     year: "2018-2024",
@@ -126,7 +126,6 @@ export const HONOURS = [
     label: "Badminton Pan Am Championships",
     detail: "",
     logo: panAmLogo,
-    logoOnDark: panAmOnDark,
     alt: "Badminton Pan America",
   },
 ] as const;

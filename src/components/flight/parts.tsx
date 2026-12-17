@@ -37,7 +37,7 @@ export const SectionTitle = ({
 export const SectionHead = ({ title, lede }: { title: string; lede: string }) => (
   <div className="mb-16 max-w-[44rem]">
     <h2 className="section-title">{title}</h2>
-    <p className="mt-5 text-lg leading-[1.5] text-[hsl(var(--line-dim))]">{lede}</p>
+    <p className="mt-5 max-w-[60ch] text-lg leading-[1.5] text-[hsl(var(--line-dim))]">{lede}</p>
   </div>
 );
 

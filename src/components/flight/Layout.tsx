@@ -61,19 +61,22 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
   }, [pathname]);
 
   const glide = (e: React.MouseEvent<HTMLElement>) => {
+    // A tap fires mouseenter too; only a real pointer that hovers gets the pill.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const el = e.currentTarget;
     setHover((h) => ({ x: el.offsetLeft, w: el.offsetWidth, on: true, jump: !h.on }));
   };
 
   return (
     <SiteContext.Provider value={{ base, variant }}>
-    <main
-      className={`flight group/flight min-h-screen ${variant === "mono" ? "mono" : ""}`}
+    <div
+      className={`flight group/flight min-h-svh ${variant === "mono" ? "mono" : ""}`}
       data-theme="light"
       style={{ "--flight-ease": SHUTTLE_MOTION.ease } as React.CSSProperties}
     >
       {/* Nav tab, top right. One shared pill glides behind the links on
           hover; the section in view turns white with a dot under it. */}
+      <a href="#content" className="skip-link">Skip to content</a>
       <nav aria-label="Sections" className="nav-tab enter" style={{ "--d": "60ms" } as React.CSSProperties}>
         <div
           className="relative flex items-center"
@@ -99,7 +102,9 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
         </div>
       </nav>
 
-      <Outlet />
+      <main id="content" tabIndex={-1} className="outline-none">
+        <Outlet />
+      </main>
 
       {/* Footer: near black, a copper hairline along its top. A line and
           the social buttons on the left; every address, each under
@@ -138,12 +143,17 @@ const Layout = ({ base = "", variant = "flight" }: Partial<Site>) => {
         </div>
         <div className="mx-auto flex max-w-[76rem] items-center justify-between gap-6 border-t border-[hsl(var(--rule))] px-5 py-6 text-xs text-[hsl(var(--line-faint))] sm:px-8">
           <span>© {new Date().getFullYear()} Michael Ji</span>
-          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="transition-colors hover:text-[var(--strong)]">
+          <button type="button" onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+              })
+            } className="transition-colors hover:text-[var(--strong)]">
             Back to top
           </button>
         </div>
       </footer>
-    </main>
+    </div>
     </SiteContext.Provider>
   );
 };

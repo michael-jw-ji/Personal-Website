@@ -1,6 +1,8 @@
 import type { Config } from "tailwindcss";
 
 export default {
+	// hover: utilities only apply on devices that can hover, so a tap does not leave them stuck on.
+	future: { hoverOnlyWhenSupported: true },
 	darkMode: ["class"],
 	content: [
 		"./pages/**/*.{ts,tsx}",

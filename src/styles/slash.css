@@ -5,7 +5,7 @@
    rounded frames and cards, a corner nav tab), at the bottom of this file.
 
    Light only; Layout fixes data-theme="light". Selectors lead with
-   `main.flight.mono[data-theme]` so they outrank the mono theme rules no
+   `div.flight.mono[data-theme]` so they outrank the mono theme rules no
    matter how the stylesheets are ordered in the bundle.
    --------------------------------------------------------------------------- */
 
@@ -13,14 +13,14 @@
    the copper kept (darkened to read on light). --strong is the strongest
    text and filled-pill colour, --on-strong what sits on it, --tint the
    colour faint overlays are mixed from. */
-main.flight.mono[data-theme] {
+div.flight.mono[data-theme] {
   --ink: 0 0% 96.9%; /* #f7f7f7 */
   --ink-raised: 0 0% 92.9%; /* #ededed */
   --rule: 0 0% 87%; /* #dedede */
   --rule-strong: 0 0% 76%;
   --line: 0 0% 14%; /* #242424 */
   --line-dim: 0 0% 34%;
-  --line-faint: 0 0% 45%;
+  --line-faint: 0 0% 40%;
   --plot: 0 0% 7%;
   --plot-soft: 0 0% 14%;
   --copper: #9a5b2f;
@@ -35,21 +35,21 @@ main.flight.mono[data-theme] {
   color-scheme: light;
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
-html:has(main.flight.mono[data-theme]) body {
+html:has(div.flight.mono[data-theme]) body {
   background: #f7f7f7;
 }
 /* The nav tab and the footer stay dark, as on actus: the old dark tokens,
    re-pointed inside them. */
-main.flight.mono[data-theme] .nav-tab,
-main.flight.mono[data-theme] .site-footer,
-main.flight.mono[data-theme] .band-dark {
+div.flight.mono[data-theme] .nav-tab,
+div.flight.mono[data-theme] .site-footer {
   --ink: 240 11% 3.5%;
   --ink-raised: 228 12% 8%;
   --rule: 230 10% 12.2%;
   --rule-strong: 228 10% 20%;
   --line: 231 14% 90%;
   --line-dim: 229 8% 60%;
-  --line-faint: 229 7% 50%;
+  --line-faint: 229 7% 55%;
+  --plot: 0 0% 96%;
   --copper: #cc9166;
   --strong: #fff;
   --on-strong: #000;
@@ -59,37 +59,39 @@ main.flight.mono[data-theme] .band-dark {
 
 /* --- Type ------------------------------------------------------------------ */
 
-/* After actus.bio: one neo-grotesk for everything, set large and tight for
-   titles, plain for the rest. */
-main.flight.mono[data-theme] h1,
-main.flight.mono[data-theme] h2 {
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+/* Satoshi for headings, set large and tight; Inter for everything else. */
+div.flight.mono[data-theme] h1,
+div.flight.mono[data-theme] h2 {
+  font-family: "Satoshi", "Inter", ui-sans-serif, system-ui, sans-serif;
   font-weight: 500;
   letter-spacing: -0.04em;
   color: var(--strong);
 }
-main.flight.mono[data-theme] h1 {
+div.flight.mono[data-theme] h1 {
   font-size: clamp(2.75rem, 6vw, 4.5rem);
   line-height: 1;
 }
-main.flight.mono[data-theme] h1.hero-title {
-  font-size: clamp(3.75rem, 11vw, 9rem);
-  line-height: 0.9;
-  letter-spacing: -0.055em;
+div.flight.mono[data-theme] h1.hero-title {
+  font-size: clamp(4.25rem, 11.5vw, 10.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  /* Pull the M's side bearing back so the name sits flush with the lines
+     under it. */
+  margin-left: -0.05em;
 }
-main.flight.mono[data-theme] h2.section-title {
+div.flight.mono[data-theme] h2.section-title {
   font-size: clamp(2.75rem, 6.5vw, 5.25rem);
   line-height: 0.95;
 }
-main.flight.mono[data-theme] h3.sub-title {
+div.flight.mono[data-theme] h3.sub-title {
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
 /* Small headings. */
-main.flight.mono[data-theme] h3 {
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+div.flight.mono[data-theme] h3 {
+  font-family: "Satoshi", "Inter", ui-sans-serif, system-ui, sans-serif;
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.38;
@@ -98,7 +100,7 @@ main.flight.mono[data-theme] h3 {
 }
 
 /* Labels: 13px Inter in sentence case, in place of the uppercase mono. */
-main.flight.mono[data-theme] .annot {
+div.flight.mono[data-theme] .annot {
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -106,27 +108,31 @@ main.flight.mono[data-theme] .annot {
   text-transform: none;
   color: hsl(var(--line-dim));
 }
-main.flight.mono[data-theme] .annot-strong {
+div.flight.mono[data-theme] .annot-strong {
   color: var(--strong);
 }
 /* The nav reads a step larger, as Slash sets it. Hover and the current page
    turn white; no underline. */
-main.flight.mono[data-theme] .site-nav .annot {
+div.flight.mono[data-theme] .site-nav .annot {
   font-size: 0.875rem;
   text-decoration-line: none;
 }
-main.flight.mono[data-theme] .site-nav a:hover,
-main.flight.mono[data-theme] .site-nav a[aria-current="page"] {
+div.flight.mono[data-theme] .site-nav a[aria-current="page"] {
   color: var(--strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  div.flight.mono[data-theme] .site-nav a:hover {
+    color: var(--strong);
+  }
 }
 
 /* Figures keep tabular digits, set in Inter rather than the mono. */
-main.flight.mono[data-theme] .num {
+div.flight.mono[data-theme] .num {
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   letter-spacing: 0;
 }
 
-main.flight.mono[data-theme] .slash-copper {
+div.flight.mono[data-theme] .slash-copper {
   color: var(--copper);
 }
 
@@ -134,23 +140,20 @@ main.flight.mono[data-theme] .slash-copper {
 
 /* Photographs and product shots in colour, a touch desaturated. Logos stay
    monochrome from mono.css. The court keeps its gilded line. */
-main.flight.mono[data-theme] .portrait,
-main.flight.mono[data-theme] .shot {
+div.flight.mono[data-theme] .portrait,
+div.flight.mono[data-theme] .shot {
   filter: saturate(0.85);
 }
 /* Badminton photos, match video covers, and internship and certification
    logos in full colour. */
-main.flight.mono[data-theme] .full-colour {
+div.flight.mono[data-theme] .full-colour {
   filter: none;
 }
-main.flight.mono[data-theme] svg.court {
-  filter: none;
-}
-main.flight.mono[data-theme] .medal-gold {
+div.flight.mono[data-theme] .medal-gold {
   background: var(--gilded);
 }
 /* Silver as a filled medal too, in the same sheen as the gold. */
-main.flight.mono[data-theme] .medal-silver {
+div.flight.mono[data-theme] .medal-silver {
   border: 0;
   background: linear-gradient(103deg, #8e9099, #eceef2 40%, #8e9099 70%);
 }
@@ -174,8 +177,10 @@ main.flight.mono[data-theme] .medal-silver {
   border-radius: 10px;
   transition: border-color 160ms ease-out;
 }
-.flight a.slash-card:hover {
-  border-color: hsl(var(--rule-strong));
+@media (hover: hover) and (pointer: fine) {
+  .flight a.slash-card:hover {
+    border-color: hsl(var(--rule-strong));
+  }
 }
 
 .flight .slash-btn {
@@ -191,18 +196,23 @@ main.flight.mono[data-theme] .medal-silver {
   color: var(--strong);
   transition:
     background-color 160ms ease-out,
-    color 160ms ease-out;
+    color 160ms ease-out,
+    scale 160ms ease-out;
 }
-.flight .slash-btn:hover {
-  background: rgb(var(--tint) / 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .flight .slash-btn:hover {
+    background: rgb(var(--tint) / 0.08);
+  }
 }
 /* The one filled white pill on a screen. */
 .flight .slash-btn-primary {
   background: var(--strong);
   color: var(--on-strong);
 }
-.flight .slash-btn-primary:hover {
-  background: hsl(var(--line));
+@media (hover: hover) and (pointer: fine) {
+  .flight .slash-btn-primary:hover {
+    background: hsl(var(--line));
+  }
 }
 
 .flight .slash-link {
@@ -211,13 +221,15 @@ main.flight.mono[data-theme] .medal-silver {
   color: hsl(var(--line-dim));
   transition: color 160ms ease-out;
 }
-.flight .slash-link:hover {
-  color: var(--strong);
+@media (hover: hover) and (pointer: fine) {
+  .flight .slash-link:hover {
+    color: var(--strong);
+  }
 }
 
 /* The competition record keeps its organisations' own colours. */
-main.flight.mono[data-theme] .honours img,
-main.flight.mono[data-theme] .honours svg {
+div.flight.mono[data-theme] .honours img,
+div.flight.mono[data-theme] .honours svg {
   filter: none;
 }
 
@@ -227,11 +239,11 @@ main.flight.mono[data-theme] .honours svg {
    near-black footer.
    ========================================================================= */
 
-html:has(main.flight) {
+html:has(div.flight) {
   scroll-behavior: smooth;
 }
 @media (prefers-reduced-motion: reduce) {
-  html:has(main.flight) {
+  html:has(div.flight) {
     scroll-behavior: auto;
   }
 }
@@ -267,9 +279,13 @@ html:has(main.flight) {
   color: hsl(var(--line-dim));
   transition: color 200ms ease-out;
 }
-.flight .nav-link:hover,
 .flight .nav-link.is-active {
   color: var(--strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  .flight .nav-link:hover {
+    color: var(--strong);
+  }
 }
 /* The dot under the section in view. */
 .flight .nav-link::after {
@@ -333,6 +349,9 @@ html:has(main.flight) {
   border: 1px solid hsl(var(--rule));
   background: hsl(var(--ink-raised));
   padding: 8rem 2.5rem 10vh;
+  /* Its own stack, so the court can sit under the content without the
+     content needing a z-index, and the place line can pin to the frame. */
+  isolation: isolate;
 }
 @supports (height: 100lvh) {
   .flight .hero-frame {
@@ -343,6 +362,7 @@ html:has(main.flight) {
 .flight .hero-court {
   position: absolute;
   inset: 6% 4%;
+  z-index: -1;
   pointer-events: none;
   transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -351,16 +371,64 @@ html:has(main.flight) {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: rgb(var(--tint) / 0.06);
-  /* Show the court only in the open middle, not behind the name or the photo. */
-  -webkit-mask-image: linear-gradient(to right, transparent 30%, #000 50%, #000 62%, transparent 82%);
-  mask-image: linear-gradient(to right, transparent 30%, #000 50%, #000 62%, transparent 82%);
+  color: rgb(var(--tint) / 0.1);
+  /* Show the court in the open space above and between the name and the
+     photo, fading out before it reaches either. */
+  -webkit-mask-image: radial-gradient(ellipse 34% 52% at 52% 36%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 34% 52% at 52% 36%, #000 45%, transparent 100%);
+}
+/* The gold net arrives last, closing the load sequence. A fade only: the
+   court itself is already there. */
+.flight .court-net {
+  animation: net-in 900ms cubic-bezier(0.22, 1, 0.36, 1) 640ms both;
+}
+@keyframes net-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight .court-net {
+    animation: none;
+  }
+}
+/* Where he is: in the flow above the name on small screens; on wide ones
+   it moves to the frame's top left, level with the nav tab at the top
+   right, and leaves the name block to the name. */
+.flight .hero-place {
+  margin-bottom: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--line-dim));
+}
+@media (min-width: 1024px) {
+  .flight .hero-place {
+    position: absolute;
+    top: 1.7rem; /* centred on the nav tab's row */
+    left: 2.5rem;
+    margin: 0;
+  }
+}
+.flight .hero-lede {
+  margin-top: 1.75rem;
+  max-width: 30ch;
+  font-size: 1.25rem;
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: hsl(var(--line-dim));
+}
+@media (min-width: 640px) {
+  .flight .hero-lede {
+    max-width: none;
+    font-size: 1.625rem;
+  }
 }
 
 .flight .hero-card {
   position: relative;
   flex-shrink: 0;
-  width: min(100%, 26rem);
+  width: min(100%, 23rem);
   overflow: hidden;
   border-radius: 20px;
   box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.25);
@@ -394,8 +462,10 @@ html:has(main.flight) {
   border: 1px solid hsl(var(--rule));
   transition: border-color 200ms ease-out;
 }
-.flight .card:hover {
-  border-color: hsl(var(--rule-strong));
+@media (hover: hover) and (pointer: fine) {
+  .flight .card:hover {
+    border-color: hsl(var(--rule-strong));
+  }
 }
 /* A small glass pill naming a card, in its corner. */
 .flight .glass-label {
@@ -421,12 +491,11 @@ html:has(main.flight) {
 }
 
 /* Tab pills: a column of options, the picked one lit, its round + turned
-   into a −. A row that scrolls sideways on narrow screens. */
+   into a −. On narrow screens they wrap, so every company shows at once. */
 .flight .tab-pills {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.375rem;
-  overflow-x: auto;
-  scrollbar-width: none;
   padding: 0.25rem;
 }
 @media (min-width: 1024px) {
@@ -447,11 +516,13 @@ html:has(main.flight) {
   font-weight: 500;
   color: hsl(var(--line-dim));
   white-space: nowrap;
-  transition: background-color 200ms ease-out, color 200ms ease-out;
+  transition: background-color 200ms ease-out, color 200ms ease-out, scale 160ms ease-out;
 }
-.flight .tab-pill:hover {
-  background: rgb(var(--tint) / 0.1);
-  color: var(--strong);
+@media (hover: hover) and (pointer: fine) {
+  .flight .tab-pill:hover {
+    background: rgb(var(--tint) / 0.1);
+    color: var(--strong);
+  }
 }
 .flight .tab-pill[aria-selected="true"] {
   background: var(--gold);
@@ -471,10 +542,59 @@ html:has(main.flight) {
 .flight .tab-panel {
   animation: enter-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+/* In the desktop column each internship pill carries its dates, so the
+   timeline reads without opening a tab. The sideways row stays one line. */
+.flight .tab-pill-date {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .flight .tab-pill-date {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.72;
+  }
+}
 
-main.flight.mono[data-theme] h3.record-title {
+/* Project cards: a thumbnail beside the text on a phone, the screenshot on
+   top from two columns up. */
+.flight .project-card {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.875rem;
+}
+.flight .project-shot {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 640px) {
+  .flight .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .flight .project-shot {
+    aspect-ratio: 16 / 9;
+  }
+}
+.flight .project-link {
+  text-underline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .flight .project-link:hover {
+    color: var(--strong);
+    text-decoration: underline;
+  }
+}
+
+/* Certification rows open in place, like the badminton seasons. */
+.flight .cert > summary {
+  padding-inline: 0.25rem;
+}
+
+div.flight.mono[data-theme] h3.record-title {
   font-size: clamp(2.5rem, 4.6vw, 4rem);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.045em;
   color: var(--strong);
@@ -507,36 +627,22 @@ main.flight.mono[data-theme] h3.record-title {
 .flight .medal-chip-silver {
   background: linear-gradient(103deg, #8e9099, #eceef2 40%, #8e9099 70%);
 }
+/* Years in the Badminton band, in the copper of the page. */
+.flight .year-gold {
+  color: var(--copper);
+}
 
-/* --- Dark band ---------------------------------------------------------------- */
+/* --- Shaded band ------------------------------------------------------------- */
 
-/* One full-width section on near black, to break up the light page. Its
-   tokens are re-pointed with the nav and footer above. Above and below it the
-   page turns to black through a halftone: dots that grow until they merge,
-   instead of a hard change of colour. */
-.flight .band-dark {
+/* One full-width section a shade darker than the page, to set Badminton apart
+   without leaving the light palette. Frames inside it turn white so they
+   still lift off the band. */
+.flight .band-shade {
+  --ink-raised: 0 0% 100%;
   position: relative;
-  /* Room for the 12rem fades on top of the neighbours' 8rem padding. */
   margin: 4rem 0;
-  background: #030304;
-  color: hsl(var(--line));
-}
-.flight .band-dark::before,
-.flight .band-dark::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 12rem;
-  background: url("../assets/dot-fade.svg") 0 0 / 6px 12rem repeat-x;
-  pointer-events: none;
-}
-.flight .band-dark::before {
-  bottom: 100%;
-}
-.flight .band-dark::after {
-  top: 100%;
-  transform: scaleY(-1);
+  background: #ececec;
+  border-block: 1px solid hsl(var(--rule));
 }
 
 /* --- Footer ------------------------------------------------------------------ */
@@ -573,6 +679,7 @@ main.flight.mono[data-theme] h3.record-title {
   background: rgb(var(--tint) / 0.06);
   border: 1px solid rgb(var(--tint) / 0.1);
   color: var(--strong);
+  transition: scale 160ms ease-out;
 }
 .flight .social-btn > svg {
   position: relative;
@@ -585,11 +692,15 @@ main.flight.mono[data-theme] h3.record-title {
   opacity: 0;
   transition: opacity 220ms ease-out;
 }
-.flight .social-btn:hover {
-  color: #000;
+@media (hover: hover) and (pointer: fine) {
+  .flight .social-btn:hover {
+    color: #000;
+  }
 }
-.flight .social-btn:hover::before {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .flight .social-btn:hover::before {
+    opacity: 1;
+  }
 }
 /* An underline drawn in from the left on hover. */
 .flight .draw-underline {
@@ -597,9 +708,11 @@ main.flight.mono[data-theme] h3.record-title {
   padding-bottom: 2px;
   transition: background-size 280ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease-out;
 }
-.flight .draw-underline:hover {
-  background-size: 100% 1px;
-  color: var(--strong);
+@media (hover: hover) and (pointer: fine) {
+  .flight .draw-underline:hover {
+    background-size: 100% 1px;
+    color: var(--strong);
+  }
 }
 
 /* --- Motion -------------------------------------------------------------------- */
@@ -658,6 +771,27 @@ main.flight.mono[data-theme] h3.record-title {
   list-style: none;
   cursor: pointer;
 }
+/* Opening a season slides its detail open instead of jumping. Browsers
+   without ::details-content just open it, as before. */
+.flight .season {
+  interpolate-size: allow-keywords;
+}
+.flight .season::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    height 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease-out,
+    content-visibility 300ms allow-discrete;
+}
+.flight .season[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+.flight .season-icon {
+  transition: scale 160ms ease-out;
+}
 .flight .season > summary::-webkit-details-marker {
   display: none;
 }
@@ -666,4 +800,240 @@ main.flight.mono[data-theme] h3.record-title {
 }
 .flight .season:not([open]) .season-icon::before {
   content: "+";
+}
+
+/* Press feedback: anything you click gives a little under the pointer. */
+.flight :is(.slash-btn, .tab-pill, .social-btn, .season > summary):active {
+  scale: 0.97;
+}
+.flight .season > summary {
+  transition: scale 160ms ease-out;
+}
+
+/* A started match video settles in rather than appearing in one cut. */
+.flight .match-frame {
+  transition: opacity 200ms ease-out;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight .season::details-content {
+    transition:
+      opacity 200ms ease-out,
+      content-visibility 200ms allow-discrete;
+  }
+  .flight .season[open]::details-content {
+    height: auto;
+  }
+  .flight :is(.slash-btn, .tab-pill, .social-btn, .season > summary):active {
+    scale: none;
+  }
+}
+
+/* Touch: no grey flash on tap, no double-tap-zoom wait on controls, and no
+   text selection when a control is long-pressed. Content stays selectable. */
+html:has(div.flight) {
+  -webkit-tap-highlight-color: transparent;
+}
+.flight :is(button, summary, .slash-btn, .tab-pill, .chip, .nav-link, .social-btn, .glass-label) {
+  touch-action: manipulation;
+}
+.flight :is(button, summary, .slash-btn, .tab-pill, .nav-link, .social-btn) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Touch screens get controls at least 44px tall. */
+@media (pointer: coarse) {
+  .flight .nav-tab {
+    height: 3.25rem;
+  }
+  .flight .nav-link {
+    padding-block: 0.8rem;
+  }
+  .flight .social-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .flight :is(.project-link, .cert > summary, a.chip) {
+    min-height: 2.75rem;
+    align-items: center;
+  }
+  .flight .band-shade a.chip {
+    padding-inline: 1rem;
+  }
+  .flight .tab-pill {
+    min-height: 2.75rem;
+  }
+  /* Buttons, text links, the footer's back-to-top and the 404 sliders. */
+  .flight :is(.slash-btn, .site-footer button, .shot-range) {
+    min-height: 2.75rem;
+  }
+  .flight .draw-underline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* Keyboard users can jump past the nav; the link shows only when focused. */
+.flight .skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 50;
+  border-radius: 9999px;
+  padding: 0.6rem 1rem;
+  background: var(--strong);
+  color: var(--on-strong);
+  font-size: 0.875rem;
+  font-weight: 500;
+  translate: 0 -200%;
+}
+.flight .skip-link:focus-visible {
+  translate: none;
+}
+
+/* Headings break into even lines instead of leaving one word alone. */
+.flight :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+/* Paragraphs avoid leaving one word alone on the last line. */
+.flight p {
+  text-wrap: pretty;
+}
+
+.flight .band-shade.page-section {
+  padding-block: 7rem;
+}
+
+/* On a phone the court shrinks to a stray fragment behind the buttons. */
+@media (max-width: 1023px) {
+  .flight .hero-court {
+    display: none;
+  }
+}
+
+/* An open season's focus ring stays inside its own row. */
+.flight .season > summary:focus-visible {
+  outline-offset: -2px;
+}
+
+/* 404: a replayed shot draws itself again, then its landing mark appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .flight .flight-arc.is-shot {
+    animation: shot-draw 900ms var(--flight-ease, ease-out) both;
+  }
+  .flight .flight-land.is-shot {
+    animation: shot-land 200ms ease-out 800ms both;
+  }
+}
+@keyframes shot-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes shot-land {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.flight .shot-range {
+  width: 100%;
+  accent-color: #b8913f;
+  touch-action: pan-y;
+}
+
+/* --- 404 court in 3D ----------------------------------------------------- */
+
+/* One metre is --u. The floor lies flat and turns a three-quarter view; the
+   net and the flight stand up off it on their own planes. The frame, the
+   stage position and the perspective are all in metres, so the picture is the
+   same at every width. They were fitted (orthographic plus perspective,
+   orbit at both ends) to hold the whole court, the net, a shot landing out as
+   far as 16.8 m and any arc up to 7.2 m high; a higher lob fades out at the
+   top edge instead of running into the text above. */
+.flight .court3d-fig {
+  container-type: inline-size;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+.flight .court3d {
+  /* The fitted 17.91 x 11.66 frame, grown 0.5 m to the right and 1 m on top
+     for shots hit from racket height. The perspective origin stays on the
+     old centre, so the picture itself does not move. */
+  --u: calc(100cqw / 18.41);
+  position: relative;
+  aspect-ratio: 18.41 / 12.66;
+  perspective: calc(var(--u) * 36);
+  perspective-origin: calc(var(--u) * 8.955) calc(var(--u) * 6.83);
+  overflow: clip;
+  mask-image: linear-gradient(to bottom, transparent, #000 7%);
+  color: hsl(var(--line));
+}
+.flight .court3d-stage {
+  --turn: -18deg;
+  position: absolute;
+  left: calc(var(--u) * 7.7);
+  top: calc(var(--u) * 8.98);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(62deg) rotateZ(var(--turn));
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flight .court3d-floor,
+.flight .court3d-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.flight .court3d-surface {
+  fill: hsl(var(--ink-raised));
+  stroke: hsl(var(--rule-strong));
+  stroke-width: 0.02;
+}
+/* A plane standing up off the floor, hinged on its bottom edge. */
+.flight .court3d-upright {
+  position: absolute;
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  transform-style: preserve-3d;
+}
+/* Turns its contents to run across the court instead of along it. */
+.flight .court3d-across {
+  position: absolute;
+  top: 0;
+  transform-origin: 0 0;
+  transform: rotateZ(90deg);
+  transform-style: preserve-3d;
+}
+/* The posts, then the mesh between them. */
+.flight .court3d-net {
+  border-inline: calc(var(--u) * 0.06) solid hsl(var(--line));
+}
+.flight .court3d-mesh {
+  position: absolute;
+  inset-inline: 0;
+  background:
+    repeating-linear-gradient(90deg, rgb(var(--tint) / 0.35) 0 1px, transparent 1px calc(var(--u) * 0.12)),
+    repeating-linear-gradient(0deg, rgb(var(--tint) / 0.35) 0 1px, transparent 1px calc(var(--u) * 0.12));
+}
+.flight .court3d-tape {
+  position: absolute;
+  inset-inline: 0;
+  height: calc(var(--u) * 0.08);
+  background: hsl(var(--line));
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight .court3d-stage {
+    transition: none;
+  }
 }

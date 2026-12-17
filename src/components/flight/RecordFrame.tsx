@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MATCHES, PHOTOS, SEASONS, type MedalEvent } from "@/data/badminton";
+import { CIRCUIT, MATCHES, PHOTOS, SEASONS, type MedalEvent } from "@/data/badminton";
 
 const SHORT: Record<MedalEvent, string> = {
   "Men's Singles": "Singles",
@@ -97,7 +97,7 @@ export const MatchVideo = ({ id, title }: { id: string; title: string }) => {
         title={title}
         allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
         allowFullScreen
-        className="h-full w-full"
+        className="match-frame h-full w-full"
       />
     );
   return (
@@ -134,22 +134,47 @@ export const MatchVideo = ({ id, title }: { id: string; title: string }) => {
   );
 };
 
-/** The record by season, newest first: the season on the left (it stays in
-    view while its rows scroll past), its tournaments, medals and match
-    videos on the right. Each season is only as tall as what it holds. */
+/** The record by season, newest first: the season on the left, its
+    tournaments, medals and match videos on the right. It opens on the
+    national circuit title those medals add up to, with its source. */
 const RecordFrame = () => (
-  <div className="frame px-5 py-10 sm:px-10 sm:py-14">
-    <div className="reveal">
+  <div className="frame px-5 py-10 sm:px-10 sm:py-12">
+    <div className="reveal flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
       <h3 className="record-title">
         The <DotWord>record</DotWord>
         <br />
         behind the racket
       </h3>
+      <div className="honours flex items-center gap-4">
+        <img
+          src={CIRCUIT.logo}
+          alt={CIRCUIT.alt}
+          width={40}
+          height={40}
+          loading="lazy"
+          decoding="async"
+          className="h-10 w-auto shrink-0 object-contain"
+        />
+        <div className="min-w-0">
+          <p className="font-medium leading-snug text-[hsl(var(--line))]">{CIRCUIT.label}</p>
+          <p className="mt-1 text-sm text-[hsl(var(--line-dim))]">
+            <span className="num year-gold">{CIRCUIT.year}</span> {CIRCUIT.detail}
+          </p>
+        </div>
+        <a
+          href={CIRCUIT.profile}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="chip ml-2 shrink-0 transition-colors hover:bg-[var(--strong)] hover:text-[var(--on-strong)]"
+        >
+          Profile
+        </a>
+      </div>
     </div>
 
     {/* Each season folds to one line: the newest starts open, the rest
         show their medals and open on click. */}
-    <ol className="reveal mt-12">
+    <ol className="reveal mt-10">
       {SEASONS.slice()
         .reverse()
         .map(({ season, medals }, i) => {
@@ -161,9 +186,9 @@ const RecordFrame = () => (
           return (
             <li key={season} className="border-t border-[hsl(var(--rule-strong))]">
               <details className="season" open={i === 0}>
-                <summary className="grid grid-cols-[1fr_auto] items-center gap-x-10 gap-y-1 py-5 md:grid-cols-[11rem_1fr_auto]">
-                  <h4 className="text-xl font-medium tabular-nums tracking-[-0.02em] text-[var(--strong)]">
-                    {season.replace("-", "–")}
+                <summary className="grid grid-cols-[1fr_auto] items-center gap-x-10 gap-y-1 py-4 md:grid-cols-[11rem_1fr_auto]">
+                  <h4 className="year-gold justify-self-start text-xl font-medium tabular-nums tracking-[-0.02em]">
+                    {season}
                   </h4>
                   <p className="col-start-1 row-start-2 text-sm text-[hsl(var(--line-faint))] md:col-start-2 md:row-start-1">
                     {[
@@ -176,7 +201,7 @@ const RecordFrame = () => (
                   <span aria-hidden className="season-icon tab-pill-icon col-start-2 row-span-2 row-start-1 md:col-start-3 md:row-span-1" />
                 </summary>
 
-                <div className="min-w-0 pb-8 md:pl-[13.5rem]">
+                <div className="min-w-0 pb-7 md:pl-[13.5rem]">
                   <ul>
                     {tournaments.map(([tournament, won]) => (
                       <li
@@ -191,7 +216,9 @@ const RecordFrame = () => (
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {won.map((m) => (
-                            <span key={m.event} className={`medal-chip medal-chip-${m.metal.toLowerCase()}`}>
+                            <span key={`${m.metal}-${m.event}`} className={`medal-chip medal-chip-${m.metal.toLowerCase()}`}>
+                              {/* The chip's colour shows the metal; this says it in words. */}
+                              <span className="sr-only">{m.metal}, </span>
                               {SHORT[m.event]}
                             </span>
                           ))}
@@ -231,7 +258,7 @@ const RecordFrame = () => (
                             <p className="text-sm font-medium text-[hsl(var(--line))]">{m.title}</p>
                             {(m.event || m.year) && (
                               <p className="mt-0.5 text-xs text-[hsl(var(--line-dim))]">
-                                {m.event} {m.year && <span className="slash-copper">{m.year}</span>}
+                                {m.event} {m.year && <span className="year-gold">{m.year}</span>}
                               </p>
                             )}
                           </figcaption>

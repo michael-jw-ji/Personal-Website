@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import headshot from "@/assets/headshot.jpg";
 import { experiences } from "@/data/experiences";
+import { COURT_LINES } from "@/lib/court";
 import Career from "./Career";
 import Badminton from "./Badminton";
 import Contact from "./Contact";
@@ -16,29 +17,27 @@ const current = experiences[experiences.length - 1];
 /* Page-load order: nav first (Layout), then the hero top down. */
 const at = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-/* A badminton court seen from above, in metres (BWF Laws): 13.4 by 6.1, the
-   singles sidelines 0.46 in, the long service lines 0.76 in, the short
-   service lines 1.98 either side of the net, and the centre lines. */
-const COURT_LINES = [
-  "M6.7 0V6.1",
-  "M4.72 0V6.1",
-  "M8.68 0V6.1",
-  "M0 3.05H4.72",
-  "M8.68 3.05H13.4",
-  "M0 0.46H13.4",
-  "M0 5.64H13.4",
-  "M0.76 0V6.1",
-  "M12.64 0V6.1",
-  "M0 0H13.4V6.1H0Z",
-];
+/* The centre line of COURT_LINES, where the net stands. */
+const NET = "M6.7 0V6.1";
 
 const CourtLines = () => (
-  <svg viewBox="-0.6 -0.6 14.6 7.3" className="court-lines" aria-hidden>
+  <svg viewBox="-0.6 -0.6 14.6 7.3" className="court-lines full-colour" aria-hidden>
+    <defs>
+      <linearGradient id="hero-net" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#cc9166" />
+        <stop offset="0.5" stopColor="#e2bc84" />
+        <stop offset="1" stopColor="#b8913f" />
+      </linearGradient>
+    </defs>
     <g fill="none" stroke="currentColor" strokeWidth={0.03}>
-      {COURT_LINES.map((d) => (
+      {COURT_LINES.filter((d) => d !== NET).map((d) => (
         <path key={d} d={d} />
       ))}
     </g>
+    {/* The net, in gold: the one accent in the hero, and the last thing
+        to arrive on load. A plain rectangle, because a gradient stroke on
+        a zero-width path has no box to span. */}
+    <rect x={6.67} y={-0.25} width={0.06} height={6.6} fill="url(#hero-net)" className="court-net" />
   </svg>
 );
 
@@ -66,18 +65,21 @@ const Index = () => {
       <div ref={court} className="hero-court">
         <CourtLines />
       </div>
-      <div className="relative z-10 flex w-full flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <p className="enter text-sm text-[hsl(var(--line-dim))]" style={at(120)}>
+          <p className="enter hero-place" style={at(120)}>
             Waterloo, Ontario
           </p>
-          <h1 className="hero-title mt-4">
+          <h1 className="hero-title">
             <span className="enter inline-block" style={at(200)}>Michael Ji</span>
           </h1>
-          <p className="enter mt-6 max-w-[30ch] text-lg sm:max-w-none leading-[1.4] text-[hsl(var(--line-dim))] sm:text-xl" style={at(320)}>
-            Software engineer and national-level badminton player
+          {/* Engineering reads first and strongest; the badminton follows
+              on its own line, a step quieter. */}
+          <p className="enter hero-lede" style={at(320)}>
+            <span className="text-[color:var(--strong)]">Software engineer</span>{" "}
+            <span className="sm:block">and national-level badminton player</span>
           </p>
-          <div className="enter mt-9 flex flex-wrap items-center gap-3" style={at(420)}>
+          <div className="enter mt-10 flex flex-wrap items-center gap-3" style={at(420)}>
             <a
               href="/Resume%20-%20Michael%20Ji.pdf"
               target="_blank"

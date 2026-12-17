@@ -149,8 +149,13 @@ html:has(.flight.mono[data-theme="dark"]) body {
     color 160ms ease-out,
     text-decoration-color 160ms ease-out;
 }
-.flight.mono a.annot:hover,
-.flight.mono nav a:hover,
 .flight.mono nav a[aria-current="page"] {
   text-decoration-color: currentColor;
+}
+/* Touch screens keep a tapped link "hovered", so only a mouse gets this. */
+@media (hover: hover) and (pointer: fine) {
+  .flight.mono a.annot:hover,
+  .flight.mono nav a:hover {
+    text-decoration-color: currentColor;
+  }
 }
